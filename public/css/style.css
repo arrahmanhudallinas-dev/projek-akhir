@@ -769,3 +769,36 @@ body {
         margin: 0;
     }
 }
+
+
+/* Interaksi kartu soal */
+
+.quiz-item {
+    cursor: pointer;
+}
+
+.quiz-item img {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.quiz-item:hover img {
+    transform: scale(1.02);
+}
+
+.quiz-answer.correct {
+    background: #83efbf;
+    border-color: #078c3b;
+    color: #075c2b;
+}
+
+.quiz-answer.incorrect {
+    background: #ffe1e1;
+    border-color: #dc4444;
+    color: #a51f1f;
+}
+
+.quiz-answer:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+}

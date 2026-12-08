@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -107,7 +106,8 @@
         </section>
 
 
-        <!-- ================= BAGIAN 3: KUIS ================= -->
+        <!-- ================= BAGIAN KUIS ================= -->
+
         <section id="kuis" class="quiz-section section-container">
 
             <div class="quiz-heading">
@@ -118,13 +118,18 @@
                 <p id="quiz-counter">Latihan 1 dari 3</p>
             </div>
 
+            <!-- AREA GAMBAR -->
             <div class="quiz-content">
 
+                <!-- GAMBAR KIRI -->
                 <div class="quiz-item">
+
                     <div class="quiz-image">
-                        <div class="image-placeholder">
-                            Gambar A
-                        </div>
+                        <img
+                            id="image-left"
+                            src="{{ asset('images/kuis/soal1a.avif') }}"
+                            alt="Gambar pilihan A"
+                        >
                     </div>
 
                     <button
@@ -133,14 +138,18 @@
                         data-answer="left">
                         GAMBAR INI ADALAH AI
                     </button>
+
                 </div>
 
-
+                <!-- GAMBAR KANAN -->
                 <div class="quiz-item">
+
                     <div class="quiz-image">
-                        <div class="image-placeholder">
-                            Gambar B
-                        </div>
+                        <img
+                            id="image-right"
+                            src="{{ asset('images/kuis/soal1b.png') }}"
+                            alt="Gambar pilihan B"
+                        >
                     </div>
 
                     <button
@@ -149,12 +158,16 @@
                         data-answer="right">
                         GAMBAR INI ADALAH AI
                     </button>
+
                 </div>
 
             </div>
 
+            <!-- UMPAN BALIK JAWABAN -->
             <div id="quiz-feedback" class="quiz-feedback" hidden>
+
                 <h3 id="feedback-title"></h3>
+
                 <p id="feedback-description"></p>
 
                 <button
@@ -163,21 +176,27 @@
                     class="btn btn-primary">
                     Soal Berikutnya
                 </button>
+
             </div>
 
+            <!-- HASIL AKHIR -->
             <div id="quiz-result" class="quiz-result" hidden>
-                <h2>Latihan Selesai!</h2>
+
+                <h2>Tes Selesai!</h2>
+
                 <p id="final-score"></p>
 
                 <button
                     type="button"
                     id="restart-quiz"
                     class="btn btn-primary">
-                    Ulangi Kuis
+                    Ulangi Tes
                 </button>
+
             </div>
 
         </section>
+
 
 
         <!-- ================= BAGIAN 4: SIMULASI ================= -->
