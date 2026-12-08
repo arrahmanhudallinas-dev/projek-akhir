@@ -802,3 +802,15 @@ body {
     opacity: 1;
     cursor: not-allowed;
 }
+
+.illustration-placeholder {
+    overflow: hidden;
+    padding: 0;
+}
+
+.illustration-placeholder img {
+    width: 120%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}

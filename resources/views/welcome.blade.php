@@ -65,8 +65,10 @@
 
             <div class="hero-image">
                 <div class="illustration-placeholder">
-                    <span>🎨</span>
-                    <p>Ilustrasi CekDulu</p>
+                    <img 
+                        src="{{ asset('images/ilustrasi-cekdulu.png') }}"
+                        alt="Ilustrasi CekDulu"
+                    >
                 </div>
             </div>
 
