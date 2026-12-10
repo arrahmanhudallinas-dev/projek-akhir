@@ -42,8 +42,8 @@
                 <span class="subtitle">SELAMAT DATANG DI CEKDULU</span>
 
                 <h1>
-                    BEST WEBSITE IN
-                    <span class="highlight">THE WORLD</span>
+                    ....
+                    <span class="highlight"></span>
                 </h1>
 
                 <p>
