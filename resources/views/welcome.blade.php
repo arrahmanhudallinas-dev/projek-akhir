@@ -20,10 +20,11 @@
         </a>
 
         <nav class="nav-menu">
-            <a href="#materi">Materi</a>
-            <a href="#kuis">Kuis</a>
+            <a href="#beranda">Beranda</a>
+            <a href="#kuis">Kuis Singkat</a>
             <a href="#simulasi">Simulasi</a>
-            <a href="#kontak">Kontak</a>
+            <a href="#materi">Materi</a>
+            <a href="#play">Play</a>
         </nav>
 
         <div class="nav-buttons">
@@ -58,7 +59,7 @@
                     </a>
 
                     <a href="#materi" class="btn btn-secondary">
-                        Pelajari Materi
+                        Coba kuis singkat
                     </a>
                 </div>
             </div>
@@ -75,40 +76,8 @@
         </section>
 
 
-        <!-- ================= BAGIAN 2: PILIH MODE ================= -->
-        <section id="mode" class="mode-section section-container">
 
-            <h2>Pilih Mode Belajar</h2>
-
-            <p class="section-description">
-                Tentukan cara belajar yang paling nyaman untukmu.
-            </p>
-
-            <div class="mode-wrapper">
-
-                <button class="mode-card" type="button" data-mode="solo">
-                    <div class="mode-icon">👩🏻‍🎓</div>
-
-                    <div class="mode-info">
-                        <h3>Bermain Sendiri</h3>
-                        <p>Pelajar s.d. 17 tahun</p>
-                    </div>
-                </button>
-
-                <button class="mode-card" type="button" data-mode="group">
-                    <div class="mode-icon">👨‍👩‍👧</div>
-
-                    <div class="mode-info">
-                        <h3>Bermain Bersama</h3>
-                        <p>Dewasa 18–59 tahun</p>
-                    </div>
-                </button>
-
-            </div>
-        </section>
-
-
-        <!-- ================= BAGIAN KUIS ================= -->
+        <!-- ================= BAGIAN 2 KUIS ================= -->
 
         <section id="kuis" class="quiz-section section-container">
 
@@ -201,27 +170,7 @@
 
 
 
-        <!-- ================= BAGIAN 4: SIMULASI ================= -->
-        <section id="simulasi" class="simulation-section section-container">
-
-            <span class="subtitle">BELAJAR LEBIH LANJUT</span>
-
-            <h2>Simulasi Mengenali Gambar AI</h2>
-
-            <p>
-                Jangan langsung percaya pada setiap gambar yang kamu
-                lihat di internet. Perhatikan detail gambar, objek,
-                pencahayaan, dan konteks sebelum mengambil kesimpulan.
-            </p>
-
-            <a href="#kuis" class="btn btn-primary">
-                Coba Simulasi
-            </a>
-
-        </section>
-
-
-        <!-- ================= BAGIAN 5: MATERI ================= -->
+        <!-- ================= BAGIAN 3: MATERI ================= -->
         <section id="materi" class="material-section section-container">
 
             <span class="subtitle">TAMBAH PENGETAHUANMU</span>
@@ -285,8 +234,46 @@
 
         </section>
 
+        <!-- ================= BAGIAN PLAY ================= -->
 
-        <!-- ================= BAGIAN 6: KONTAK ================= -->
+        <section id="play" class="play-section section-container">
+            <span class="subtitle">SAATNYA MENGUJI PENGETAHUANMU</span>
+
+            <h2>Play (Quiz) CekDulu</h2>
+
+            <p class="section-description">
+                Sudah mempelajari materi? Yuk, uji kemampuanmu
+                dalam mengenali gambar, video, dan suara hasil AI.
+            </p>
+
+            <div class="play-warpper">
+                <div class="play-card">
+                    <div class="play-icon">🖼️</div>
+                    <h3>Kuis Gambar</h3>
+                    <p>Pelajari perbedaan gambar ai dan gambar asli.>/p>
+                </div>
+
+                <div class="play-card">
+                    <div class="play-icon">🔊</div>
+                    <h3>Kuis Suara</h3>
+                    <p>Kenali suara asli dan suara buatan AI.</p>
+                </div>
+
+            </div>
+
+            <div class="play-action">
+                <p>
+                    Login terlebih dahulu untuk mengakses
+                    seluruh kategori dan chapter kuis.
+                </p>
+
+                <a href="/play" class="btn btn-primary">
+                    Mulai Bermain
+                </a>
+            </div>
+        </section>
+
+        <!-- ================= BAGIAN : KONTAK ================= -->
         <section id="kontak" class="contact-section section-container">
 
             <span class="subtitle">HUBUNGI KAMI</span>
