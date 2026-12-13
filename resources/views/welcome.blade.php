@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -7,19 +8,68 @@
     <title>CekDulu - Sebelum Kamu Percaya!</title>
 
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+
+    <style>
+        /* ==========================================
+           [UBAHAN DEMO 1] BACKGROUND LANDING PAGE
+
+           Menggunakan gambar latarPutih.png
+           yang disimpan di public/images.
+
+           Cover    = gambar memenuhi area halaman.
+           Center   = gambar berada di tengah.
+           No-repeat = gambar tidak diulang.
+           Fixed    = gambar tetap saat halaman discroll.
+        ========================================== */
+
+        html {
+            background-color: #ffffff;
+        }
+
+        body.cekdulu-home {
+            background-color: #ffffff !important;
+            background-image: url("{{ asset('images/LatarPutih.png') }}") !important;
+            background-size: cover !important;
+            background-position: center top !important;
+            background-repeat: no-repeat !important;
+            background-attachment: fixed !important;
+        }
+
+        /* Membuat section transparan agar background terlihat */
+        .cd-navbar,
+        .cd-hero,
+        .cd-intro,
+        .cd-quickquiz,
+        .cd-contact,
+        .cd-footer {
+            background: transparent !important;
+        }
+
+        /* Menjaga area gambar kuis tetap terlihat */
+        .cd-quickquiz .quiz-image {
+            background-color: #f1f1f1;
+        }
+
+    </style>
+
     <script src="{{ asset('js/quiz.js') }}" defer></script>
 </head>
 
 <body class="cekdulu-home">
 
-    <!-- NAVBAR -->
+    <!-- ==========================================
+         NAVBAR / MENU NAVIGASI
+    ========================================== -->
+
     <header class="cd-navbar">
 
+        <!-- Logo CekDulu -->
         <a href="#beranda" class="cd-logo">
             <span class="cd-logo-icon">C</span>
             <span>Cek<span>Dulu</span></span>
         </a>
 
+        <!-- Menu navigasi -->
         <nav class="cd-nav-menu">
             <a href="#materi-pengenalan">Materi</a>
             <a href="{{ route('play.index') }}">Kuis</a>
@@ -27,71 +77,27 @@
             <a href="#kontak">Kontak</a>
         </nav>
 
-       
+        <!-- Tombol daftar dan masuk -->
         <div class="cd-nav-buttons">
 
-            @auth
+            <a href="{{ route('register') }}" class="cd-btn-register">
+                Daftar
+            </a>
 
-                <div class="cd-user-info">
-
-                    <span class="cd-user-name">
-                        Halo, {{ auth()->user()->name }}
-                    </span>
-
-                    @if(auth()->user()->role === 'admin')
-                        <span class="cd-role-badge admin-badge">
-                            ADMIN
-                        </span>
-                    @else
-                        <span class="cd-role-badge player-badge">
-                            PLAYER
-                        </span>
-                    @endif
-
-                </div>
-
-                @if(auth()->user()->role === 'admin')
-                    <a href="{{ route('admin.dashboard') }}"
-                    class="cd-account-button">
-                        Dashboard
-                    </a>
-                @else
-                    <a href="{{ route('play.index') }}"
-                    class="cd-account-button">
-                        Play
-                    </a>
-                @endif
-
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="cd-logout-button">
-                        Keluar
-                    </button>
-                </form>
-
-            @else
-
-                <a href="{{ route('register') }}" class="cd-btn-register">
-                    Daftar
-                </a>
-
-                <a href="{{ route('login') }}" class="cd-btn-login">
-                    Masuk
-                </a>
-
-            @endauth
+            <a href="{{ route('login') }}" class="cd-btn-login">
+                Masuk
+            </a>
 
         </div>
-
 
     </header>
 
 
     <main>
 
-        <!-- ===================================
+        <!-- ==========================================
              BAGIAN 1: BERANDA / HERO
-        ==================================== -->
+        ========================================== -->
 
         <section id="beranda" class="cd-hero">
 
@@ -109,6 +115,7 @@
                     informasi palsu.
                 </p>
 
+                <!-- Tombol utama pada halaman beranda -->
                 <div class="cd-hero-buttons">
 
                     <a href="{{ route('play.index') }}" class="cd-btn-primary">
@@ -124,6 +131,7 @@
             </div>
 
 
+            <!-- Ilustrasi hero -->
             <div class="cd-hero-image">
 
                 <img
@@ -137,12 +145,13 @@
 
 
 
-        <!-- ===================================
+        <!-- ==========================================
              BAGIAN 2: PENGENALAN MATERI
-        ==================================== -->
+        ========================================== -->
 
         <section id="materi-pengenalan" class="cd-intro">
 
+            <!-- Gambar ilustrasi materi -->
             <div class="cd-intro-image">
 
                 <img
@@ -153,6 +162,7 @@
             </div>
 
 
+            <!-- Penjelasan materi AI -->
             <div class="cd-intro-content">
 
                 <h2>Apa Itu Kecerdasan Buatan?</h2>
@@ -183,10 +193,13 @@
 
 
 
-        <!-- ===================================
-             BAGIAN 3: KUIS PERCOBAAN LAMA
-             Tetap menggunakan quiz.js
-        ==================================== -->
+        <!-- ==========================================
+             BAGIAN 3: KUIS SINGKAT
+
+             Kuis ini tetap dipertahankan.
+             Interaksi menggunakan file js/quiz.js.
+             Terdapat 3 soal latihan.
+        ========================================== -->
 
         <section id="kuis" class="quiz-section cd-quickquiz">
 
@@ -201,12 +214,16 @@
                     kecerdasan buatan.
                 </p>
 
+                <!-- Menampilkan urutan soal -->
                 <p id="quiz-counter">Latihan 1 dari 3</p>
 
             </div>
 
 
-            <!-- AREA PILIHAN GAMBAR -->
+            <!-- ======================================
+                 AREA PILIHAN GAMBAR
+            ======================================= -->
+
             <div class="quiz-content">
 
                 <!-- GAMBAR KIRI -->
@@ -226,7 +243,9 @@
                         type="button"
                         class="quiz-answer"
                         data-answer="left">
+
                         GAMBAR INI ADALAH AI
+
                     </button>
 
                 </div>
@@ -249,7 +268,9 @@
                         type="button"
                         class="quiz-answer"
                         data-answer="right">
+
                         GAMBAR INI ADALAH AI
+
                     </button>
 
                 </div>
@@ -257,7 +278,11 @@
             </div>
 
 
-            <!-- UMPAN BALIK JAWABAN -->
+
+            <!-- ======================================
+                 UMPAN BALIK JAWABAN
+            ======================================= -->
+
             <div id="quiz-feedback" class="quiz-feedback" hidden>
 
                 <h3 id="feedback-title"></h3>
@@ -268,13 +293,19 @@
                     type="button"
                     id="next-question"
                     class="btn btn-primary">
+
                     Soal Berikutnya
+
                 </button>
 
             </div>
 
 
-            <!-- HASIL AKHIR -->
+
+            <!-- ======================================
+                 HASIL AKHIR KUIS
+            ======================================= -->
+
             <div id="quiz-result" class="quiz-result" hidden>
 
                 <h2>Tes Selesai!</h2>
@@ -285,7 +316,9 @@
                     type="button"
                     id="restart-quiz"
                     class="btn btn-primary">
+
                     Ulangi Tes
+
                 </button>
 
             </div>
@@ -294,9 +327,9 @@
 
 
 
-        <!-- ===================================
+        <!-- ==========================================
              BAGIAN 4: KONTAK
-        ==================================== -->
+        ========================================== -->
 
         <section id="kontak" class="cd-contact">
 
@@ -319,7 +352,10 @@
 
 
 
-    <!-- FOOTER -->
+    <!-- ==========================================
+         FOOTER
+    ========================================== -->
+
     <footer class="cd-footer">
 
         <h3>Cek<span>Dulu</span></h3>
