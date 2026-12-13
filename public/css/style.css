@@ -814,3 +814,741 @@ body {
     object-fit: contain;
     display: block;
 }
+
+
+
+/* =========================================
+   CEKDULU - DESAIN HALAMAN UTAMA BARU
+========================================= */
+
+.cekdulu-home {
+    margin: 0;
+    padding: 0 15px;
+    background: #f3f4f7;
+    color: #111;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+.cekdulu-home * {
+    box-sizing: border-box;
+}
+
+.cekdulu-home a {
+    text-decoration: none;
+}
+
+/* NAVBAR */
+.cd-navbar {
+    width: 100%;
+    max-width: 1280px;
+    min-height: 85px;
+    margin: 0 auto;
+    padding: 18px 4.5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    background: #fff;
+}
+
+.cd-logo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+
+    color: #111;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.cd-logo > span:last-child span,
+.cd-footer h3 span {
+    color: #83eabd;
+}
+
+.cd-logo-icon {
+    width: 27px;
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #83eabd;
+    color: white;
+    border-radius: 7px;
+
+    font-size: 20px;
+    font-style: italic;
+}
+
+.cd-nav-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(18px, 3.5vw, 48px);
+}
+
+.cd-nav-menu a {
+    color: #111;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color .2s ease;
+}
+
+.cd-nav-menu a:hover {
+    color: #55c993;
+}
+
+.cd-nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    white-space: nowrap;
+}
+
+.cd-btn-register,
+.cd-btn-login {
+    min-width: 112px;
+    padding: 9px 18px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 2px solid #111;
+    border-radius: 13px;
+
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 3px 3px 0 #111;
+    transition: .2s ease;
+}
+
+.cd-btn-register {
+    color: #83dfb4;
+    border-color: #83eabd;
+    box-shadow: 3px 3px 0 #83eabd;
+}
+
+.cd-btn-login {
+    background: #fff;
+    color: #111;
+}
+
+.cd-btn-register:hover,
+.cd-btn-login:hover {
+    transform: translateY(-2px);
+}
+
+
+/* BAGIAN HERO / BERANDA */
+.cd-hero {
+    width: 100%;
+    max-width: 1280px;
+    min-height: 510px;
+    margin: 0 auto;
+    padding: 55px 7%;
+
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    align-items: center;
+    gap: 55px;
+
+    background: #fff;
+}
+
+.cd-hero-content {
+    max-width: 600px;
+}
+
+.cd-hero-content h1 {
+    margin: 0 0 18px;
+    font-size: clamp(29px, 3vw, 43px);
+    line-height: 1.35;
+    font-weight: 800;
+}
+
+.cd-title-highlight {
+    display: inline-block;
+    padding: 0 5px;
+    background: #83efbd;
+    border: 2px solid #111;
+}
+
+.cd-hero-content p {
+    margin: 0;
+    max-width: 570px;
+    color: #292929;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.cd-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.cd-btn-primary,
+.cd-btn-secondary {
+    min-height: 43px;
+    padding: 10px 17px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid #111;
+    border-radius: 12px;
+    box-shadow: 3px 3px 0 #111;
+
+    font-size: 14px;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.cd-btn-primary {
+    background: #83efbd;
+    color: #111;
+}
+
+.cd-btn-secondary {
+    background: #fff;
+    color: #111;
+}
+
+.cd-btn-primary:hover,
+.cd-btn-secondary:hover {
+    transform: translateY(-2px);
+}
+
+
+/* GAMBAR HERO */
+.cd-hero-image {
+    width: 100%;
+    max-width: 350px;
+    height: 370px;
+    justify-self: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #83efbd;
+    border: 2px solid #111;
+    border-radius: 30px;
+    box-shadow: 5px 5px 0 #111;
+    overflow: hidden;
+}
+
+.cd-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* BAGIAN PENGENALAN MATERI */
+.cd-intro {
+    width: 100%;
+    max-width: 1280px;
+    min-height: 490px;
+    margin: 0 auto;
+    padding: 65px 8%;
+
+    display: grid;
+    grid-template-columns: .75fr 1.25fr;
+    align-items: center;
+    gap: 48px;
+
+    background: #fff;
+    scroll-margin-top: 20px;
+}
+
+.cd-intro-image {
+    width: 280px;
+    height: 280px;
+    justify-self: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #83efbd;
+    border: 2px solid #111;
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 #111;
+    overflow: hidden;
+}
+
+.cd-intro-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.cd-intro-content h2 {
+    margin: 0 0 12px;
+    font-size: clamp(24px, 2.5vw, 30px);
+    line-height: 1.3;
+}
+
+.cd-intro-content p {
+    margin: 0 0 17px;
+    color: #252525;
+    font-size: 15px;
+    line-height: 1.65;
+    text-align: justify;
+}
+
+.cd-intro-link {
+    display: inline-block;
+    margin-top: 5px;
+    color: #31aa78;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* KUIS PERCOBAAN */
+.cd-quickquiz {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 65px 7%;
+
+    background: #fff;
+    scroll-margin-top: 20px;
+}
+
+.cd-quickquiz .quiz-heading {
+    max-width: 750px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.cd-quickquiz .quiz-heading .subtitle {
+    color: #35b780;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.cd-quickquiz .quiz-heading h2 {
+    margin: 10px 0;
+    font-size: clamp(23px, 3vw, 32px);
+}
+
+.cd-quickquiz .quiz-heading > p {
+    font-size: 14px;
+    color: #555;
+}
+
+.cd-quickquiz #quiz-counter {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 7px 15px;
+    background: #e1faed;
+    border-radius: 20px;
+    color: #239b68;
+    font-weight: 700;
+}
+
+.cd-quickquiz .quiz-content {
+    max-width: 850px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.cd-quickquiz .quiz-item {
+    min-width: 0;
+    text-align: center;
+}
+
+.cd-quickquiz .quiz-image {
+    width: 100%;
+    height: 260px;
+    margin-bottom: 15px;
+
+    overflow: hidden;
+    background: #f1f1f1;
+    border: 2px solid #111;
+    border-radius: 17px;
+    box-shadow: 4px 4px 0 #111;
+}
+
+.cd-quickquiz .quiz-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cd-quickquiz .quiz-answer {
+    width: 100%;
+    min-height: 45px;
+    padding: 10px;
+
+    background: #83efbd;
+    border: 2px solid #111;
+    border-radius: 11px;
+    box-shadow: 3px 3px 0 #111;
+
+    color: #111;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cd-quickquiz .quiz-answer:hover {
+    background: #67dfa9;
+}
+
+.cd-quickquiz .quiz-feedback,
+.cd-quickquiz .quiz-result {
+    max-width: 700px;
+    margin: 30px auto 0;
+    padding: 25px;
+
+    text-align: center;
+    background: #e8fbf1;
+    border: 1px solid #83dfb4;
+    border-radius: 15px;
+}
+
+.cd-quickquiz #next-question,
+.cd-quickquiz #restart-quiz {
+    margin-top: 15px;
+}
+
+
+/* BAGIAN KONTAK */
+.cd-contact {
+    width: 100%;
+    max-width: 1280px;
+    min-height: 300px;
+    margin: 0 auto;
+    padding: 65px 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: #e4faee;
+    text-align: center;
+    scroll-margin-top: 20px;
+}
+
+.cd-contact .subtitle {
+    color: #35b780;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.cd-contact h2 {
+    margin: 12px 0;
+    font-size: clamp(24px, 3vw, 32px);
+}
+
+.cd-contact p {
+    max-width: 600px;
+    margin: 0 0 23px;
+    color: #444;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* FOOTER */
+.cd-footer {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 30px 20px;
+
+    background: #fff;
+    text-align: center;
+}
+
+.cd-footer h3 {
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+.cd-footer p {
+    margin-bottom: 12px;
+    color: #555;
+    font-size: 13px;
+}
+
+.cd-footer small {
+    color: #777;
+    font-size: 12px;
+}
+
+
+/* RESPONSIVE TABLET */
+@media (max-width: 900px) {
+
+    .cd-navbar {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 18px 4%;
+    }
+
+    .cd-nav-menu {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 28px;
+    }
+
+    .cd-hero {
+        gap: 30px;
+        padding: 45px 5%;
+    }
+
+    .cd-hero-image {
+        height: 310px;
+    }
+
+    .cd-intro {
+        gap: 30px;
+        padding: 55px 5%;
+    }
+
+    .cd-intro-image {
+        width: 240px;
+        height: 240px;
+    }
+}
+
+
+/* RESPONSIVE HP */
+@media (max-width: 600px) {
+
+    .cekdulu-home {
+        padding: 0 7px;
+    }
+
+    .cd-navbar {
+        min-height: auto;
+        gap: 17px;
+        padding: 17px 13px;
+    }
+
+    .cd-logo {
+        font-size: 20px;
+    }
+
+    .cd-nav-buttons {
+        gap: 9px;
+    }
+
+    .cd-btn-register,
+    .cd-btn-login {
+        min-width: 72px;
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+    .cd-nav-menu {
+        order: 3;
+        gap: 0;
+        justify-content: space-between;
+    }
+
+    .cd-nav-menu a {
+        font-size: 12px;
+    }
+
+    .cd-hero {
+        min-height: auto;
+        padding: 45px 22px 50px;
+
+        grid-template-columns: 1fr;
+        gap: 35px;
+        text-align: center;
+    }
+
+    .cd-hero-content h1 {
+        font-size: 30px;
+    }
+
+    .cd-hero-content p {
+        font-size: 14px;
+    }
+
+    .cd-hero-buttons {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .cd-btn-primary,
+    .cd-btn-secondary {
+        font-size: 12px;
+        padding: 10px 13px;
+    }
+
+    .cd-hero-image {
+        width: 100%;
+        max-width: 300px;
+        height: 290px;
+    }
+
+    .cd-intro {
+        min-height: auto;
+        padding: 50px 22px;
+
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .cd-intro-image {
+        width: 230px;
+        height: 230px;
+    }
+
+    .cd-intro-content h2 {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .cd-intro-content p {
+        font-size: 13px;
+        text-align: left;
+    }
+
+    .cd-intro-link {
+        display: block;
+        text-align: center;
+    }
+
+    .cd-quickquiz {
+        padding: 50px 17px;
+    }
+
+    .cd-quickquiz .quiz-content {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        max-width: 390px;
+    }
+
+    .cd-quickquiz .quiz-image {
+        height: 230px;
+    }
+
+    .cd-contact {
+        min-height: 270px;
+        padding: 50px 20px;
+    }
+
+    .cd-contact h2 {
+        font-size: 23px;
+    }
+}
+
+
+/* =========================================
+   PERBAIKAN BACKGROUND FULL WHITE
+========================================= */
+
+html {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    background: #ffffff !important;
+}
+
+body.cekdulu-home {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 100vh;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: #ffffff !important;
+    overflow-x: hidden;
+}
+
+/* Semua bagian halaman memenuhi lebar layar */
+.cd-navbar,
+.cd-hero,
+.cd-intro,
+.cd-quickquiz,
+.cd-contact,
+.cd-footer {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Tetap beri jarak isi agar tidak menempel ke pinggir */
+.cd-navbar {
+    padding-left: 5%;
+    padding-right: 5%;
+}
+
+.cd-hero {
+    padding-left: 8%;
+    padding-right: 8%;
+}
+
+.cd-intro {
+    padding-left: 8%;
+    padding-right: 8%;
+}
+
+.cd-quickquiz {
+    padding-left: 8%;
+    padding-right: 8%;
+}
+
+
+
+/* MEMPERBAIKI CARD ILUSTRASI HERO AGAR TIDAK DOUBLE */
+
+.cd-hero-image {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+}
+
+.cd-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Tampilan HP */
+@media (max-width: 600px) {
+    .cd-hero-image {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+}

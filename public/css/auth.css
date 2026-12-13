@@ -1,0 +1,349 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* BACKGROUND */
+.login-page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+
+    background-color: #83f0bf;
+    background-image:
+        url('/images/latar-hijau.jpg'),
+        radial-gradient(circle at 20% 20%, #b4ffdb, #72edb5);
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* KOTAK LOGIN */
+.login-card {
+    width: 100%;
+    max-width: 1080px;
+    min-height: 415px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    background: #ffffff;
+    border: 2px solid #111111;
+    border-radius: 28px;
+
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* BAGIAN KIRI */
+.login-illustration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    position: relative;
+}
+
+.login-logo {
+    position: absolute;
+    top: 28px;
+    left: 42px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #111111;
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+
+    border: 2px solid #a34af4;
+    padding: 2px 5px;
+}
+
+.login-logo span:last-child span {
+    color: #81e9ba;
+}
+
+.logo-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 25px;
+    height: 25px;
+
+    color: white;
+    background: #83edbd;
+    font-style: italic;
+}
+
+/* GAMBAR ILUSTRASI */
+.illustration-image {
+    width: 245px;
+    height: 265px;
+    margin-top: 38px;
+
+    background: #82efbd;
+    border-radius: 48px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.illustration-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* BAGIAN KANAN */
+.login-content {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 35px;
+}
+
+.login-form-wrapper {
+    width: 100%;
+    max-width: 390px;
+}
+
+/* TOMBOL KEMBALI */
+.close-login {
+    position: absolute;
+    top: 12px;
+    right: 25px;
+
+    color: #111111;
+    font-size: 34px;
+    font-weight: 300;
+    text-decoration: none;
+    line-height: 1;
+}
+
+.close-login:hover {
+    color: #83e9b9;
+}
+
+/* FORM */
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-bottom: 7px;
+
+    color: #111111;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.input-icon {
+    font-size: 23px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 41px;
+
+    padding: 0 14px;
+
+    border: 1.8px solid #111111;
+    border-radius: 12px;
+
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.form-group input:focus {
+    border-color: #77e8b5;
+    box-shadow: 0 0 0 2px rgba(119, 232, 181, 0.2);
+}
+
+.form-group input::placeholder {
+    color: #888888;
+}
+
+/* PESAN ERROR */
+.error-message {
+    display: block;
+    margin-top: 5px;
+    color: #e53935;
+    font-size: 11px;
+}
+
+/* LUPA PASSWORD */
+.forgot-password {
+    text-align: right;
+    margin-top: -8px;
+    margin-bottom: 19px;
+    color: #83e9b9;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* TOMBOL MASUK */
+.login-button {
+    width: 100%;
+    height: 39px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+
+    background: #83efbd;
+    border: 1.8px solid #111111;
+    border-radius: 11px;
+
+    color: #111111;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-button span {
+    font-size: 25px;
+}
+
+.login-button:hover {
+    background: #68dfa9;
+}
+
+/* PEMISAH */
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.login-divider span {
+    flex: 1;
+    height: 2px;
+    background: #e5e5e5;
+}
+
+.login-divider p {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* GOOGLE */
+.google-button {
+    width: 100%;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    background: white;
+    border: 1.5px solid #111111;
+    border-radius: 11px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.google-button:disabled {
+    color: #222222;
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.google-icon {
+    font-size: 20px;
+    font-weight: 700;
+    color: #4285f4;
+}
+
+/* DAFTAR */
+.register-text {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 11px;
+}
+
+.register-text span {
+    color: #80dfb2;
+    font-weight: 700;
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 700px) {
+
+    .login-page {
+        padding: 15px;
+    }
+
+    .login-card {
+        max-width: 430px;
+        grid-template-columns: 1fr;
+        border-radius: 22px;
+    }
+
+    .login-illustration {
+        min-height: 220px;
+        padding: 20px;
+    }
+
+    .login-logo {
+        top: 17px;
+        left: 20px;
+        font-size: 18px;
+    }
+
+    .illustration-image {
+        width: 145px;
+        height: 145px;
+        margin-top: 35px;
+        border-radius: 30px;
+    }
+
+    .login-content {
+        padding: 35px 25px 25px;
+    }
+
+    .close-login {
+        top: 8px;
+        right: 17px;
+        font-size: 28px;
+    }
+
+    .login-form-wrapper {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .login-content {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}

@@ -4,103 +4,175 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>CekDulu - Belajar Mengenali Gambar AI</title>
+    <title>CekDulu - Sebelum Kamu Percaya!</title>
 
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <script src="{{ asset('js/quiz.js') }}" defer></script>
 </head>
 
-<body>
+<body class="cekdulu-home">
 
-    <!-- ================= HEADER / NAVBAR ================= -->
-    <header class="navbar">
-        <a href="#beranda" class="logo">
-            <span class="logo-icon">C</span>
-            <span>Cek<span class="text-green">Dulu</span></span>
+    <!-- NAVBAR -->
+    <header class="cd-navbar">
+
+        <a href="#beranda" class="cd-logo">
+            <span class="cd-logo-icon">C</span>
+            <span>Cek<span>Dulu</span></span>
         </a>
 
-        <nav class="nav-menu">
-            <a href="#beranda">Beranda</a>
-            <a href="#kuis">Kuis Singkat</a>
-            <a href="#simulasi">Simulasi</a>
-            <a href="#materi">Materi</a>
-            <a href="{{ route('play.index') }}">Play</a>
+        <nav class="cd-nav-menu">
+            <a href="#materi-pengenalan">Materi</a>
+            <a href="{{ route('play.index') }}">Kuis</a>
+            <a href="#kuis">Simulasi</a>
+            <a href="#kontak">Kontak</a>
         </nav>
 
-        <div class="nav-buttons">
-            <a href="#kontak" class="btn btn-register">Daftar</a>
-            <a href="#kontak" class="btn btn-login">Masuk</a>
+        <div class="cd-nav-buttons">
+            <a href="{{ route('register') }}" class="cd-btn-register">
+                Daftar
+            </a>
+
+            <a href="{{ route('login') }}" class="cd-btn-login">
+                Masuk
+            </a>
         </div>
+
     </header>
 
 
     <main>
 
-        <!-- ================= BAGIAN 1: BERANDA ================= -->
-        <section id="beranda" class="hero section-container">
+        <!-- ===================================
+             BAGIAN 1: BERANDA / HERO
+        ==================================== -->
 
-            <div class="hero-content">
-                <span class="subtitle">SELAMAT DATANG DI CEKDULU</span>
+        <section id="beranda" class="cd-hero">
+
+            <div class="cd-hero-content">
 
                 <h1>
-                    ....
-                    <span class="highlight"></span>
+                    <span class="cd-title-highlight">CekDulu</span>
+                    Sebelum Kamu Percaya!
                 </h1>
 
                 <p>
-                    Yuk, belajar mengenali gambar hasil kecerdasan
-                    buatan (AI) dan gambar asli dengan cara yang
-                    menyenangkan dan mudah dipahami.
+                    Di era teknologi AI, gambar dan video semakin sulit
+                    dibedakan dari kenyataan. Yuk, kenali perbedaan konten
+                    buatan AI dan foto asli agar tidak mudah tertipu
+                    informasi palsu.
                 </p>
 
-                <div class="hero-buttons">
-                    <a href="#mode" class="btn btn-primary">
-                        Mulai Belajar
+                <div class="cd-hero-buttons">
+
+                    <a href="{{ route('play.index') }}" class="cd-btn-primary">
+                        Mulai Bermain
                     </a>
 
-                    <a href="#materi" class="btn btn-secondary">
-                        Coba kuis singkat
+                    <a href="#kuis" class="cd-btn-secondary">
+                        Coba Kuis Singkat
                     </a>
+
                 </div>
+
             </div>
 
-            <div class="hero-image">
-                <div class="illustration-placeholder">
-                    <img 
-                        src="{{ asset('images/ilustrasi-cekdulu.png') }}"
-                        alt="Ilustrasi CekDulu"
-                    >
-                </div>
+
+            <div class="cd-hero-image">
+
+                <img
+                    src="{{ asset('images/hero-keluarga.png') }}"
+                    alt="Ilustrasi keluarga belajar mengenali informasi AI"
+                >
+
             </div>
 
         </section>
 
 
 
-        <!-- ================= BAGIAN 2 KUIS ================= -->
+        <!-- ===================================
+             BAGIAN 2: PENGENALAN MATERI
+        ==================================== -->
 
-        <section id="kuis" class="quiz-section section-container">
+        <section id="materi-pengenalan" class="cd-intro">
+
+            <div class="cd-intro-image">
+
+                <img
+                    src="{{ asset('images/ilustrasi-cekdulu.png') }}"
+                    alt="Ilustrasi kecerdasan buatan"
+                >
+
+            </div>
+
+
+            <div class="cd-intro-content">
+
+                <h2>Apa Itu Kecerdasan Buatan?</h2>
+
+                <p>
+                    Kecerdasan Buatan atau Artificial Intelligence (AI)
+                    adalah teknologi yang memungkinkan komputer meniru
+                    kemampuan manusia, seperti berpikir, mengenali gambar,
+                    memahami bahasa, hingga menciptakan gambar dan video.
+                </p>
+
+                <p>
+                    Saat ini, AI semakin berkembang dan mampu menghasilkan
+                    gambar maupun video yang terlihat sangat nyata.
+                    Sayangnya, tidak semua orang memahami teknologi ini.
+                    Akibatnya, banyak orang, khususnya yang belum terbiasa
+                    dengan perkembangan teknologi digital, berisiko tertipu
+                    oleh konten buatan AI yang dianggap sebagai kejadian nyata.
+                </p>
+
+                <a href="#kuis" class="cd-intro-link">
+                    Coba kemampuanmu →
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ===================================
+             BAGIAN 3: KUIS PERCOBAAN LAMA
+             Tetap menggunakan quiz.js
+        ==================================== -->
+
+        <section id="kuis" class="quiz-section cd-quickquiz">
 
             <div class="quiz-heading">
+
                 <span class="subtitle">UJI PENGETAHUANMU</span>
 
                 <h2>Manakah Gambar yang Merupakan Hasil AI?</h2>
 
+                <p>
+                    Coba tebak gambar mana yang dibuat menggunakan
+                    kecerdasan buatan.
+                </p>
+
                 <p id="quiz-counter">Latihan 1 dari 3</p>
+
             </div>
 
-            <!-- AREA GAMBAR -->
+
+            <!-- AREA PILIHAN GAMBAR -->
             <div class="quiz-content">
 
                 <!-- GAMBAR KIRI -->
                 <div class="quiz-item">
 
                     <div class="quiz-image">
+
                         <img
                             id="image-left"
                             src="{{ asset('images/kuis/soal1a.avif') }}"
                             alt="Gambar pilihan A"
                         >
+
                     </div>
 
                     <button
@@ -112,15 +184,18 @@
 
                 </div>
 
+
                 <!-- GAMBAR KANAN -->
                 <div class="quiz-item">
 
                     <div class="quiz-image">
+
                         <img
                             id="image-right"
                             src="{{ asset('images/kuis/soal1b.png') }}"
                             alt="Gambar pilihan B"
                         >
+
                     </div>
 
                     <button
@@ -133,6 +208,7 @@
                 </div>
 
             </div>
+
 
             <!-- UMPAN BALIK JAWABAN -->
             <div id="quiz-feedback" class="quiz-feedback" hidden>
@@ -149,6 +225,7 @@
                 </button>
 
             </div>
+
 
             <!-- HASIL AKHIR -->
             <div id="quiz-result" class="quiz-result" hidden>
@@ -170,111 +247,11 @@
 
 
 
-        <!-- ================= BAGIAN 3: MATERI ================= -->
-        <section id="materi" class="material-section section-container">
+        <!-- ===================================
+             BAGIAN 4: KONTAK
+        ==================================== -->
 
-            <span class="subtitle">TAMBAH PENGETAHUANMU</span>
-
-            <h2>Materi Belajar</h2>
-
-            <p class="section-description">
-                Pelajari berbagai jenis konten yang dapat dihasilkan AI.
-            </p>
-
-            <div class="material-wrapper">
-
-                <div class="material-card">
-                    <div class="material-icon">🎬</div>
-
-                    <h3>Video AI</h3>
-
-                    <p>
-                        Pelajari bagaimana kecerdasan buatan
-                        menghasilkan video.
-                    </p>
-
-                    <a href="#kontak" class="btn btn-material">
-                        Get Started
-                    </a>
-                </div>
-
-
-                <div class="material-card">
-                    <div class="material-icon">🖼️</div>
-
-                    <h3>Gambar</h3>
-
-                    <p>
-                        Kenali perbedaan gambar asli dan gambar
-                        buatan AI.
-                    </p>
-
-                    <a href="#kontak" class="btn btn-material">
-                        Get Started
-                    </a>
-                </div>
-
-
-                <div class="material-card">
-                    <div class="material-icon">🔊</div>
-
-                    <h3>Suara</h3>
-
-                    <p>
-                        Pelajari suara asli dan suara hasil
-                        kecerdasan buatan.
-                    </p>
-
-                    <a href="#kontak" class="btn btn-material">
-                        Get Started
-                    </a>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ================= BAGIAN PLAY ================= -->
-
-        <section id="play" class="play-section section-container">
-            <span class="subtitle">SAATNYA MENGUJI PENGETAHUANMU</span>
-
-            <h2>Play (Quiz) CekDulu</h2>
-
-            <p class="section-description">
-                Sudah mempelajari materi? Yuk, uji kemampuanmu
-                dalam mengenali gambar, video, dan suara hasil AI.
-            </p>
-
-            <div class="play-warpper">
-                <div class="play-card">
-                    <div class="play-icon">🖼️</div>
-                    <h3>Kuis Gambar</h3>
-                    <p>Pelajari perbedaan gambar ai dan gambar asli.>/p>
-                </div>
-
-                <div class="play-card">
-                    <div class="play-icon">🔊</div>
-                    <h3>Kuis Suara</h3>
-                    <p>Kenali suara asli dan suara buatan AI.</p>
-                </div>
-
-            </div>
-
-            <div class="play-action">
-                <p>
-                    Login terlebih dahulu untuk mengakses
-                    seluruh kategori dan chapter kuis.
-                </p>
-
-                <a href="/play" class="btn btn-primary">
-                    Mulai Bermain
-                </a>
-            </div>
-        </section>
-
-        <!-- ================= BAGIAN : KONTAK ================= -->
-        <section id="kontak" class="contact-section section-container">
+        <section id="kontak" class="cd-contact">
 
             <span class="subtitle">HUBUNGI KAMI</span>
 
@@ -285,7 +262,7 @@
                 agar lebih bijak dalam menerima informasi digital.
             </p>
 
-            <a href="#beranda" class="btn btn-primary">
+            <a href="#beranda" class="cd-btn-primary">
                 Kembali ke Atas
             </a>
 
@@ -294,9 +271,11 @@
     </main>
 
 
-    <!-- ================= FOOTER ================= -->
-    <footer class="footer">
-        <h3>Cek<span class="text-green">Dulu</span></h3>
+
+    <!-- FOOTER -->
+    <footer class="cd-footer">
+
+        <h3>Cek<span>Dulu</span></h3>
 
         <p>
             Media pembelajaran untuk mengenali konten
@@ -306,6 +285,7 @@
         <small>
             &copy; 2026 CekDulu. All Rights Reserved.
         </small>
+
     </footer>
 
 </body>
