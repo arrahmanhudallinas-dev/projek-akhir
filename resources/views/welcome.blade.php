@@ -28,7 +28,7 @@
 
         body.cekdulu-home {
             background-color: #ffffff !important;
-            background-image: url("{{ asset('images/LatarPutih.png') }}") !important;
+            background-image: url("{{ asset('images/latarPutih.png') }}") !important;
             background-size: cover !important;
             background-position: center top !important;
             background-repeat: no-repeat !important;

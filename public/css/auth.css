@@ -1,4 +1,7 @@
 
+/* ==========================================
+   PENGATURAN DASAR
+========================================== */
 * {
     margin: 0;
     padding: 0;
@@ -9,7 +12,9 @@ body {
     font-family: 'Poppins', sans-serif;
 }
 
-/* BACKGROUND */
+/* ==========================================
+   BACKGROUND HALAMAN LOGIN
+========================================== */
 .login-page {
     min-height: 100vh;
     width: 100%;
@@ -28,7 +33,9 @@ body {
     background-repeat: no-repeat;
 }
 
-/* KOTAK LOGIN */
+/* ==========================================
+   KOTAK LOGIN
+========================================== */
 .login-card {
     width: 100%;
     max-width: 1080px;
@@ -45,7 +52,9 @@ body {
     overflow: hidden;
 }
 
-/* BAGIAN KIRI */
+/* ==========================================
+   BAGIAN KIRI
+========================================== */
 .login-illustration {
     display: flex;
     flex-direction: column;
@@ -55,6 +64,10 @@ body {
     position: relative;
 }
 
+/* ==========================================
+   LOGO CEKDULU
+   Menggunakan gambar PNG sebagai logo.
+========================================== */
 .login-logo {
     position: absolute;
     top: 28px;
@@ -62,57 +75,55 @@ body {
 
     display: inline-flex;
     align-items: center;
-    gap: 6px;
 
-    color: #111111;
-    font-size: 22px;
-    font-weight: 700;
     text-decoration: none;
-
-    border: 2px solid #a34af4;
-    padding: 2px 5px;
+    border: none;
+    padding: 0;
 }
 
-.login-logo span:last-child span {
-    color: #81e9ba;
+/*UKURAN LOGO PNG */
+.login-logo-image {
+    display: block;
+    width: auto;
+    height: 52px;
+    max-width: 220px;
+    object-fit: contain;
 }
 
-.logo-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+/* ==========================================
+   GAMBAR ILUSTRASI
 
-    width: 25px;
-    height: 25px;
+   Ukuran ilustrasi diperbesar menjadi
+   310 x 330 piksel
 
-    color: white;
-    background: #83edbd;
-    font-style: italic;
-}
-
-/* GAMBAR ILUSTRASI */
+   Background transparan karena gambar
+   sudah memiliki card sendiri.
+========================================== */
 .illustration-image {
-    width: 245px;
-    height: 265px;
+    width: 310px;
+    height: 330px;
     margin-top: 38px;
 
-    background: #82efbd;
-    border-radius: 48px;
+    background: transparent;
+    border-radius: 0;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
-    overflow: hidden;
+    overflow: visible;
 }
 
+/* Mengatur gambar agar tidak terpotong */
 .illustration-image img {
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
 
-/* BAGIAN KANAN */
+/* ==========================================
+   BAGIAN KANAN
+========================================== */
 .login-content {
     position: relative;
     display: flex;
@@ -126,7 +137,9 @@ body {
     max-width: 390px;
 }
 
-/* TOMBOL KEMBALI */
+/* ==========================================
+   TOMBOL KEMBALI
+========================================== */
 .close-login {
     position: absolute;
     top: 12px;
@@ -143,7 +156,9 @@ body {
     color: #83e9b9;
 }
 
-/* FORM */
+/* ==========================================
+   FORM LOGIN
+========================================== */
 .form-group {
     margin-bottom: 19px;
 }
@@ -187,7 +202,9 @@ body {
     color: #888888;
 }
 
-/* PESAN ERROR */
+/* ==========================================
+   PESAN ERROR
+========================================== */
 .error-message {
     display: block;
     margin-top: 5px;
@@ -195,7 +212,9 @@ body {
     font-size: 11px;
 }
 
-/* LUPA PASSWORD */
+/* ==========================================
+   LUPA PASSWORD
+========================================== */
 .forgot-password {
     text-align: right;
     margin-top: -8px;
@@ -205,7 +224,9 @@ body {
     font-weight: 600;
 }
 
-/* TOMBOL MASUK */
+/* ==========================================
+   TOMBOL MASUK
+========================================== */
 .login-button {
     width: 100%;
     height: 39px;
@@ -233,7 +254,9 @@ body {
     background: #68dfa9;
 }
 
-/* PEMISAH */
+/* ==========================================
+   PEMISAH
+========================================== */
 .login-divider {
     display: flex;
     align-items: center;
@@ -252,7 +275,9 @@ body {
     font-weight: 600;
 }
 
-/* GOOGLE */
+/* ==========================================
+   GOOGLE
+========================================== */
 .google-button {
     width: 100%;
     height: 40px;
@@ -283,7 +308,9 @@ body {
     color: #4285f4;
 }
 
-/* DAFTAR */
+/* ==========================================
+   DAFTAR
+========================================== */
 .register-text {
     text-align: center;
     margin-top: 12px;
@@ -295,7 +322,9 @@ body {
     font-weight: 700;
 }
 
-/* RESPONSIVE HP */
+/* ==========================================
+   RESPONSIVE HP
+========================================== */
 @media (max-width: 700px) {
 
     .login-page {
@@ -313,17 +342,26 @@ body {
         padding: 20px;
     }
 
+    /* Logo pada tampilan HP */
     .login-logo {
         top: 17px;
         left: 20px;
-        font-size: 18px;
     }
 
+    .login-logo-image {
+        height: 52px;
+        max-width: 220px;
+    }
+
+    /*MEMPERBESAR ILUSTRASI DI HP */
     .illustration-image {
-        width: 145px;
-        height: 145px;
+        width: 190px;
+        height: 190px;
         margin-top: 35px;
-        border-radius: 30px;
+
+        background: transparent;
+        border-radius: 0;
+        overflow: visible;
     }
 
     .login-content {
@@ -341,6 +379,9 @@ body {
     }
 }
 
+/* ==========================================
+   RESPONSIVE HP KECIL
+========================================== */
 @media (max-width: 380px) {
     .login-content {
         padding-left: 18px;
