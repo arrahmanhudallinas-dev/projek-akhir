@@ -3,9 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Chapter;
-use App\Models\Question;
-use App\Models\QuestionOption;
-use App\Models\QuestionAsset;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -21,91 +18,150 @@ class QuestionSeeder extends Seeder
                 })
                 ->firstOrFail();
 
-            // Membuat atau memperbarui soal pertama
-            $question = Question::updateOrCreate(
+            $questions = [
+
+                // SOAL 1
                 [
-                    'chapter_id' => $chapter->id,
                     'sort_order' => 1,
-                ],
-                [
                     'question_text' =>
-                        'Perhatikan kedua gambar hewan berikut. Manakah gambar yang merupakan hasil buatan AI?',
+                        'Manakah gambar yang merupakan hasil buatan AI?',
 
                     'explanation' =>
-                        'Hebat! Kamu sudah mencoba membandingkan dua gambar. Untuk mengenali gambar AI, perhatikan konsistensi bentuk objek, tekstur, pencahayaan, bayangan, dan kesesuaian detail. Namun, jangan langsung menyimpulkan hanya dari satu kejanggalan. Gambar AI dapat terlihat realistis, sedangkan foto asli juga bisa memiliki detail yang tidak biasa. Periksa juga sumber dan konteks gambarnya.',
+                        'Hebat! Untuk mengenali gambar AI, perhatikan konsistensi bentuk objek, tekstur, pencahayaan, bayangan, dan kesesuaian detail. Namun, jangan menyimpulkan hanya dari satu kejanggalan. Periksa juga sumber dan konteks gambar.',
 
-                    'difficulty' => 'mudah',
-                    'is_active' => true,
-                ]
-            );
-
-            // Menonaktifkan dua soal contoh lama lainnya
-            $chapter->questions()
-                ->where('id', '!=', $question->id)
-                ->update(['is_active' => false]);
-
-            // Menghapus pilihan lama C dan D
-            QuestionOption::where('question_id', $question->id)
-                ->whereNotIn('option_key', ['A', 'B'])
-                ->delete();
-
-            // Pilihan A
-            $optionA = QuestionOption::updateOrCreate(
-                [
-                    'question_id' => $question->id,
-                    'option_key' => 'A',
+                    'options' => [
+                        [
+                            'key' => 'A',
+                            'text' => 'Gambar pertama',
+                            'correct' => true,
+                            'asset' => 'media/quiz/gambar/hewan/hewan_asli.jpg',
+                            'alt' => 'Foto hewan asli',
+                        ],
+                        [
+                            'key' => 'B',
+                            'text' => 'Gambar kedua',
+                            'correct' => false,
+                            'asset' => 'media/quiz/gambar/hewan/hewan_ai.jpg',
+                            'alt' => 'Gambar hewan AI',
+                        ],
+                    ],
                 ],
-                [
-                    'option_text' => 'Gambar pertama',
-                    'is_correct' => false,
-                    'sort_order' => 1,
-                ]
-            );
 
-            // Pilihan B
-            $optionB = QuestionOption::updateOrCreate(
+                // SOAL 2
                 [
-                    'question_id' => $question->id,
-                    'option_key' => 'B',
-                ],
-                [
-                    'option_text' => 'Gambar kedua',
-                    'is_correct' => true,
                     'sort_order' => 2,
-                ]
-            );
+                    'question_text' =>
+                        'Manakah gambar yang merupakan foto asli?',
 
-            // Media pilihan A: foto asli
-            QuestionAsset::updateOrCreate(
-                [
-                    'question_option_id' => $optionA->id,
-                    'asset_type' => 'image',
-                ],
-                [
-                    'question_id' => $question->id,
-                    'asset_url' => 'media/quiz/gambar/hewan/hewan_asli.jpg',
-                    'mime_type' => 'image/jpeg',
-                    'alt_text' => 'Foto hewan asli',
-                    'caption' => null,
-                    'sort_order' => 1,
-                ]
-            );
+                    'explanation' =>
+                        'Bagus! Foto asli berasal dari kejadian atau objek yang benar-benar ada, sedangkan gambar AI dibuat menggunakan sistem kecerdasan buatan. Meski begitu, tampilan visual saja tidak selalu cukup untuk memastikannya. Periksa sumber, konteks, dan informasi pendukungnya.',
 
-            // Media pilihan B: gambar AI
-            QuestionAsset::updateOrCreate(
-                [
-                    'question_option_id' => $optionB->id,
-                    'asset_type' => 'image',
+                    'options' => [
+                        [
+                            'key' => 'A',
+                            'text' => 'Gambar pertama',
+                            'correct' => true,
+                            'asset' => 'media/quiz/gambar/hewan/hewan_asli_2.jpg',
+                            'alt' => 'Gambar hewan asli kedua',
+                        ],
+                        [
+                            'key' => 'B',
+                            'text' => 'Gambar kedua',
+                            'correct' => false,
+                            'asset' => 'media/quiz/gambar/hewan/hewan_ai_2.jpg',
+                            'alt' => 'Foto hewan AI kedua',
+                        ],
+                    ],
                 ],
+                //SOAL 3    
                 [
-                    'question_id' => $question->id,
-                    'asset_url' => 'media/quiz/gambar/hewan/hewan_ai.jpg',
-                    'mime_type' => 'image/jpeg',
-                    'alt_text' => 'Gambar hewan buatan AI',
-                    'caption' => null,
-                    'sort_order' => 1,
-                ]
-            );
+                    'sort_order' => 3,
+                    'question_text' =>
+                        'Manakah gambar yang merupakan foto asli?',
+
+                    'explanation' =>
+                        'Bagus! Foto asli berasal dari kejadian atau objek yang benar-benar ada, sedangkan gambar AI dibuat menggunakan sistem kecerdasan buatan. Meski begitu, tampilan visual saja tidak selalu cukup untuk memastikannya. Periksa sumber, konteks, dan informasi pendukungnya.',
+
+                    'options' => [
+                        [
+                            'key' => 'A',
+                            'text' => 'Gambar pertama',
+                            'correct' => false,
+                            'asset' => 'media/quiz/gambar/hewan/hewan_ai_3.jpg',
+                            'alt' => 'Gambar hewan AI kedua',
+                        ],
+                        [
+                            'key' => 'B',
+                            'text' => 'Gambar kedua',
+                            'correct' => true,
+                            'asset' => 'media/quiz/gambar/hewan/hewan_asli_3.jpg',
+                            'alt' => 'Foto hewan asli kedua',
+                        ],
+                    ],
+                ],
+
+
+
+            ];
+
+            foreach ($questions as $item) {
+
+                // Membuat atau memperbarui soal
+                $question = $chapter->questions()->updateOrCreate(
+                    [
+                        'sort_order' => $item['sort_order'],
+                    ],
+                    [
+                        'question_text' => $item['question_text'],
+                        'explanation' => $item['explanation'],
+                        'difficulty' => 'mudah',
+                        'is_active' => true,
+                    ]
+                );
+
+                $allowedKeys = array_column($item['options'], 'key');
+
+                // Memastikan setiap soal hanya memiliki pilihan yang ditentukan
+                $question->options()
+                    ->whereNotIn('option_key', $allowedKeys)
+                    ->delete();
+
+                foreach ($item['options'] as $index => $optionData) {
+
+                    // Membuat atau memperbarui pilihan jawaban
+                    $option = $question->options()->updateOrCreate(
+                        [
+                            'option_key' => $optionData['key'],
+                        ],
+                        [
+                            'option_text' => $optionData['text'],
+                            'is_correct' => $optionData['correct'],
+                            'sort_order' => $index + 1,
+                        ]
+                    );
+
+                    // Menghubungkan media dengan pilihan
+                    $option->assets()->updateOrCreate(
+                        [
+                            'asset_type' => 'image',
+                        ],
+                        [
+                            'question_id' => $question->id,
+                            'asset_url' => $optionData['asset'],
+                            'mime_type' => 'image/jpeg',
+                            'alt_text' => $optionData['alt'],
+                            'sort_order' => 1,
+                        ]
+                    );
+                }
+            }
+
+            // Menonaktifkan soal contoh lama yang tidak termasuk daftar
+            $activeSortOrders = array_column($questions, 'sort_order');
+
+            $chapter->questions()
+                ->whereNotIn('sort_order', $activeSortOrders)
+                ->update(['is_active' => false]);
         });
     }
 }
