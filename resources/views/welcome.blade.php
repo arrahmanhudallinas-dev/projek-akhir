@@ -24,7 +24,7 @@
             <a href="#kuis">Kuis Singkat</a>
             <a href="#simulasi">Simulasi</a>
             <a href="#materi">Materi</a>
-            <a href="#play">Play</a>
+            <a href="{{ route('play.index') }}">Play</a>
         </nav>
 
         <div class="nav-buttons">

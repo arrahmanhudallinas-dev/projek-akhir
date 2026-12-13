@@ -3,134 +3,184 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Play - CekDulu</title>
+
+    <title>Pilih Kuis - CekDulu</title>
 
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
         .play-page {
             min-height: 100vh;
-            padding: 25px 18px 50px;
-            background: #f4fff9;
-            font-family: 'Poppins', sans-serif;
+            padding: 35px 25px 60px;
+            background-color: #83efbf;
+            background-image:
+                repeating-linear-gradient(
+                    110deg,
+                    transparent 0 95px,
+                    rgba(40, 130, 90, 0.07) 96px 98px
+                ),
+                repeating-linear-gradient(
+                    20deg,
+                    transparent 0 110px,
+                    rgba(40, 130, 90, 0.06) 111px 113px
+                );
         }
 
         .play-container {
             width: 100%;
-            max-width: 1000px;
+            max-width: 950px;
             margin: auto;
         }
 
-        .play-back {
+        /* Tombol kembali */
+        .back-button {
             display: inline-block;
-            margin-bottom: 30px;
-            color: #222;
-            font-weight: 600;
+            padding: 10px 30px;
+            border: 2px solid #111;
+            border-radius: 12px;
+            color: #111;
             text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.2s;
         }
 
+        .back-button:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        /* Judul */
         .play-heading {
-            margin-bottom: 30px;
+            margin: 42px 0 38px;
             text-align: center;
         }
 
         .play-heading h1 {
-            margin-bottom: 10px;
-            color: #17251e;
-            font-size: clamp(25px, 5vw, 36px);
+            margin: 0;
+            color: #111;
+            font-size: 28px;
+            font-weight: 800;
         }
 
         .play-heading p {
-            color: #64736b;
-            font-size: 15px;
-            line-height: 1.7;
+            margin-top: 9px;
+            color: #263d32;
+            font-size: 14px;
         }
 
+        /* Kartu kategori */
         .play-grid {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 35px;
         }
 
         .play-card {
-            padding: 25px;
-            border: 2px solid #202020;
-            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            min-height: 245px;
+            padding: 18px 13px 13px;
+            border: 2px solid #111;
+            border-radius: 14px;
             background: white;
-            box-shadow: 5px 5px 0 #202020;
+            box-shadow: 5px 5px 0 #111;
+            color: #111;
+            text-align: center;
             text-decoration: none;
-            color: #202020;
             transition: 0.2s ease;
         }
 
         .play-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 7px 7px 0 #202020;
-        }
-
-        .play-icon {
-            display: flex;
-            width: 65px;
-            height: 65px;
-            margin-bottom: 18px;
-            align-items: center;
-            justify-content: center;
-            border-radius: 16px;
-            background: #d9fbe9;
-            font-size: 32px;
+            transform: translateY(-5px);
+            box-shadow: 7px 8px 0 #111;
         }
 
         .play-card h2 {
-            margin-bottom: 8px;
-            font-size: 22px;
+            margin: 0 0 10px;
+            font-size: 21px;
+            font-weight: 800;
         }
 
-        .play-card p {
-            min-height: 48px;
-            margin-bottom: 18px;
-            color: #68736d;
-            font-size: 14px;
-            line-height: 1.6;
+        .play-card .description {
+            min-height: 45px;
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.5;
         }
 
-        .play-card small {
-            display: inline-block;
-            margin-bottom: 15px;
+        .play-card .chapter-count {
+            margin-top: auto;
+            padding-top: 14px;
             color: #347b58;
-            font-weight: 600;
+            font-size: 12px;
+            font-weight: 700;
         }
 
         .play-button {
             display: block;
-            padding: 12px;
-            border-radius: 12px;
-            background: #83efbf;
-            color: #17251e;
-            text-align: center;
-            font-weight: 700;
+            margin-top: 13px;
+            padding: 11px 8px;
+            border-radius: 10px;
+            background: #69cfa1;
+            color: white;
+            font-size: 13px;
+            font-weight: 800;
         }
 
-        .play-empty {
+        .play-card:hover .play-button {
+            background: #48b985;
+        }
+
+        .empty-message {
+            grid-column: 1 / -1;
             padding: 25px;
-            border-radius: 15px;
+            border: 2px solid #111;
+            border-radius: 14px;
             background: white;
             text-align: center;
-            color: #64736b;
         }
 
-        @media (min-width: 650px) {
+        /* Tablet */
+        @media (max-width: 750px) {
+            .play-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 22px;
+            }
+        }
+
+        /* HP */
+        @media (max-width: 520px) {
             .play-page {
-                padding: 40px 25px 60px;
+                padding: 25px 18px 40px;
+            }
+
+            .play-heading {
+                margin: 38px 0 27px;
+            }
+
+            .play-heading h1 {
+                font-size: 24px;
             }
 
             .play-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: 1fr;
+                gap: 20px;
+                max-width: 340px;
+                margin: auto;
             }
-        }
 
-        @media (min-width: 900px) {
-            .play-grid {
-                grid-template-columns: repeat(3, 1fr);
+            .play-card {
+                min-height: 220px;
             }
         }
     </style>
@@ -141,15 +191,14 @@
 <div class="play-page">
     <main class="play-container">
 
-        <a href="{{ route('home') }}" class="play-back">
-            ← Kembali ke Beranda
+        <a href="{{ route('home') }}" class="back-button">
+            &lt; Kembali
         </a>
 
         <header class="play-heading">
-            <h1>Yuk, Mulai Bermain!</h1>
+            <h1>Pilih Kategori Kuis</h1>
             <p>
-                Pilih kategori kuis dan uji kemampuanmu
-                dalam membedakan konten asli dengan buatan AI.
+                Yuk, pilih materi yang ingin kamu mainkan!
             </p>
         </header>
 
@@ -161,39 +210,51 @@
                     $icons = [
                         'gambar' => '🖼️',
                         'video' => '🎬',
-                        'suara' => '🎧',
+                        'suara' => '📢',
+                    ];
+
+                    $descriptions = [
+                        'gambar' => 'Gambar AI dan gambar asli',
+                        'video' => 'Video AI dan video asli',
+                        'suara' => 'Suara AI dan suara asli',
                     ];
 
                     $icon = $icons[$category->slug] ?? '✨';
+
+                    $description = $descriptions[$category->slug]
+                        ?? $category->description;
                 @endphp
 
                 <a
-                    href="{{ route('play.chapters', ['category' => $category->slug]) }}"
+                    href="{{ route('play.chapters', [
+                        'category' => $category->slug
+                    ]) }}"
                     class="play-card"
                 >
-                    <div class="play-icon">
+
+                    <h2>
                         {{ $icon }}
-                    </div>
+                        {{ $category->name }}
+                    </h2>
 
-                    <h2>{{ $category->name }}</h2>
-
-                    <p>
-                        {{ $category->description }}
+                    <p class="description">
+                        {{ $description }}
                     </p>
 
-                    <small>
+                    <span class="chapter-count">
                         {{ $category->chapters_count }} Chapter tersedia
-                    </small>
+                    </span>
 
                     <span class="play-button">
-                        Pilih Kategori →
+                        Mulai Bermain
                     </span>
+
                 </a>
 
             @empty
 
-                <div class="play-empty">
-                    Belum ada kategori kuis yang tersedia.
+                <div class="empty-message">
+                    Belum ada kategori kuis tersedia.
                 </div>
 
             @endforelse

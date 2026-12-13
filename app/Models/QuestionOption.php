@@ -42,4 +42,12 @@ class QuestionOption extends Model
             'selected_option_id'
         );
     }
+    // Relasi ke media milik pilihan jawaban
+    public function assets(): HasMany
+    {
+        return $this->hasMany(
+            QuestionAsset::class,
+            'question_option_id'
+        );
+    }
 }

@@ -4,81 +4,108 @@ namespace Database\Seeders;
 
 use App\Models\Chapter;
 use App\Models\Question;
+use App\Models\QuestionOption;
+use App\Models\QuestionAsset;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class QuestionSeeder extends Seeder
 {
     public function run(): void
     {
-        // Ambil Chapter Hewan dari kategori Gambar
-        $chapter = Chapter::where('slug', 'hewan')
-            ->whereHas('mediaCategory', function ($query) {
-                $query->where('slug', 'gambar');
-            })
-            ->firstOrFail();
+        DB::transaction(function () {
 
-        $questions = [
-            [
-                'question_text' => 'Ketika melihat foto hewan yang tampak tidak biasa di internet, apa langkah paling tepat?',
-                'explanation' => 'Jangan langsung menyimpulkan gambar asli atau AI. Periksa sumber, konteks, dan informasi pendukungnya.',
-                'difficulty' => 'mudah',
-                'options' => [
-                    ['A', 'Langsung percaya karena terlihat nyata.', false],
-                    ['B', 'Memeriksa sumber dan mencari informasi pembanding.', true],
-                    ['C', 'Menganggap semua gambar hewan adalah AI.', false],
-                    ['D', 'Membagikan gambar tanpa memeriksanya.', false],
-                ],
-            ],
-            [
-                'question_text' => 'Jika terdapat detail gambar hewan yang terlihat janggal, apa kesimpulan yang paling tepat?',
-                'explanation' => 'Keanehan pada satu detail merupakan petunjuk untuk memeriksa lebih lanjut, bukan bukti pasti bahwa gambar dibuat oleh AI.',
-                'difficulty' => 'mudah',
-                'options' => [
-                    ['A', 'Gambar pasti dibuat oleh AI.', false],
-                    ['B', 'Gambar pasti asli.', false],
-                    ['C', 'Gambar perlu diperiksa dengan petunjuk lainnya.', true],
-                    ['D', 'Gambar tidak perlu diperhatikan.', false],
-                ],
-            ],
-            [
-                'question_text' => 'Mengapa kita tidak boleh menentukan keaslian gambar hanya berdasarkan satu ciri?',
-                'explanation' => 'Satu ciri visual belum cukup untuk memastikan asal gambar. Perlu memeriksa beberapa petunjuk dan konteks gambar.',
-                'difficulty' => 'mudah',
-                'options' => [
-                    ['A', 'Karena semua gambar memiliki kualitas yang sama.', false],
-                    ['B', 'Karena satu ciri belum cukup untuk memastikan keaslian gambar.', true],
-                    ['C', 'Karena gambar asli selalu terlihat sempurna.', false],
-                    ['D', 'Karena gambar AI tidak bisa diperiksa.', false],
-                ],
-            ],
-        ];
+            $chapter = Chapter::where('slug', 'hewan')
+                ->whereHas('mediaCategory', function ($query) {
+                    $query->where('slug', 'gambar');
+                })
+                ->firstOrFail();
 
-        foreach ($questions as $index => $data) {
+            // Membuat atau memperbarui soal pertama
             $question = Question::updateOrCreate(
                 [
                     'chapter_id' => $chapter->id,
-                    'sort_order' => $index + 1,
+                    'sort_order' => 1,
                 ],
                 [
-                    'question_text' => $data['question_text'],
-                    'explanation' => $data['explanation'],
-                    'difficulty' => $data['difficulty'],
+                    'question_text' =>
+                        'Perhatikan kedua gambar hewan berikut. Manakah gambar yang merupakan hasil buatan AI?',
+
+                    'explanation' =>
+                        'Hebat! Kamu sudah mencoba membandingkan dua gambar. Untuk mengenali gambar AI, perhatikan konsistensi bentuk objek, tekstur, pencahayaan, bayangan, dan kesesuaian detail. Namun, jangan langsung menyimpulkan hanya dari satu kejanggalan. Gambar AI dapat terlihat realistis, sedangkan foto asli juga bisa memiliki detail yang tidak biasa. Periksa juga sumber dan konteks gambarnya.',
+
+                    'difficulty' => 'mudah',
                     'is_active' => true,
                 ]
             );
 
-            foreach ($data['options'] as $optionIndex => $option) {
-                $question->options()->updateOrCreate(
-                    [
-                        'option_key' => $option[0],
-                    ],
-                    [
-                        'option_text' => $option[1],
-                        'is_correct' => $option[2],
-                        'sort_order' => $optionIndex + 1,
-                    ]
-                );
-            }
-        }
+            // Menonaktifkan dua soal contoh lama lainnya
+            $chapter->questions()
+                ->where('id', '!=', $question->id)
+                ->update(['is_active' => false]);
+
+            // Menghapus pilihan lama C dan D
+            QuestionOption::where('question_id', $question->id)
+                ->whereNotIn('option_key', ['A', 'B'])
+                ->delete();
+
+            // Pilihan A
+            $optionA = QuestionOption::updateOrCreate(
+                [
+                    'question_id' => $question->id,
+                    'option_key' => 'A',
+                ],
+                [
+                    'option_text' => 'Gambar pertama',
+                    'is_correct' => false,
+                    'sort_order' => 1,
+                ]
+            );
+
+            // Pilihan B
+            $optionB = QuestionOption::updateOrCreate(
+                [
+                    'question_id' => $question->id,
+                    'option_key' => 'B',
+                ],
+                [
+                    'option_text' => 'Gambar kedua',
+                    'is_correct' => true,
+                    'sort_order' => 2,
+                ]
+            );
+
+            // Media pilihan A: foto asli
+            QuestionAsset::updateOrCreate(
+                [
+                    'question_option_id' => $optionA->id,
+                    'asset_type' => 'image',
+                ],
+                [
+                    'question_id' => $question->id,
+                    'asset_url' => 'media/quiz/gambar/hewan/hewan_asli.jpg',
+                    'mime_type' => 'image/jpeg',
+                    'alt_text' => 'Foto hewan asli',
+                    'caption' => null,
+                    'sort_order' => 1,
+                ]
+            );
+
+            // Media pilihan B: gambar AI
+            QuestionAsset::updateOrCreate(
+                [
+                    'question_option_id' => $optionB->id,
+                    'asset_type' => 'image',
+                ],
+                [
+                    'question_id' => $question->id,
+                    'asset_url' => 'media/quiz/gambar/hewan/hewan_ai.jpg',
+                    'mime_type' => 'image/jpeg',
+                    'alt_text' => 'Gambar hewan buatan AI',
+                    'caption' => null,
+                    'sort_order' => 1,
+                ]
+            );
+        });
     }
 }

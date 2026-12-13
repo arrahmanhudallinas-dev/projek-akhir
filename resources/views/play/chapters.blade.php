@@ -1,149 +1,333 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Chapter {{ $category->name }} - CekDulu</title>
+    <title>Tingkatan {{ $category->name }} - CekDulu</title>
 
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            color: #17251e;
+        }
+
         .chapter-page {
             min-height: 100vh;
-            padding: 25px 18px 50px;
-            background: #f4fff9;
-            font-family: 'Poppins', sans-serif;
+            padding: 30px 24px 55px;
+            background-color: #83efbf;
+            background-image:
+                repeating-linear-gradient(
+                    110deg,
+                    transparent 0 95px,
+                    rgba(40, 130, 90, .06) 96px 98px
+                ),
+                repeating-linear-gradient(
+                    20deg,
+                    transparent 0 110px,
+                    rgba(40, 130, 90, .05) 111px 113px
+                );
         }
 
         .chapter-container {
             width: 100%;
-            max-width: 900px;
+            max-width: 1080px;
             margin: auto;
         }
 
-        .back-link {
-            display: inline-block;
-            margin-bottom: 25px;
-            color: #222;
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .chapter-heading {
-            margin-bottom: 28px;
-            text-align: center;
-        }
-
-        .category-icon {
+        /* Header */
+        .chapter-top {
             display: flex;
-            width: 75px;
-            height: 75px;
-            margin: 0 auto 15px;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-button {
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            border-radius: 20px;
-            background: #d9fbe9;
-            font-size: 38px;
+            padding: 10px 23px;
+            border: 2px solid #17251e;
+            border-radius: 12px;
+            color: #17251e;
+            background: transparent;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .back-button:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .brand-label {
+            padding: 8px 14px;
+            border-radius: 30px;
+            background: rgba(255,255,255,.65);
+            color: #28734c;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        /* Judul */
+        .chapter-heading {
+            margin: 37px 0 28px;
+            text-align: center;
         }
 
         .chapter-heading h1 {
-            margin-bottom: 10px;
+            margin: 0 0 9px;
             color: #17251e;
-            font-size: clamp(25px, 5vw, 34px);
-        }
-
-        .chapter-heading p {
-            color: #64736b;
-            font-size: 15px;
-            line-height: 1.7;
-        }
-
-        .chapter-summary {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 20px;
-            padding: 15px;
-            border: 2px solid #202020;
-            border-radius: 14px;
-            background: white;
-            box-shadow: 3px 3px 0 #202020;
-        }
-
-        .chapter-summary strong {
-            color: #28734c;
-        }
-
-        .chapter-list {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 15px;
-        }
-
-        .chapter-card {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            padding: 18px;
-            border: 2px solid #202020;
-            border-radius: 17px;
-            background: white;
-            box-shadow: 4px 4px 0 #202020;
-        }
-
-        .chapter-number {
-            display: flex;
-            flex-shrink: 0;
-            width: 48px;
-            height: 48px;
-            align-items: center;
-            justify-content: center;
-            border-radius: 14px;
-            background: #83efbf;
-            color: #17251e;
-            font-size: 19px;
+            font-size: clamp(24px, 4vw, 32px);
             font-weight: 800;
         }
 
+        .chapter-heading p {
+            margin: 0;
+            color: #355c47;
+            font-size: 14px;
+        }
+
+        /* Panel utama */
+        .chapter-panel {
+            min-height: 440px;
+            padding: 35px;
+            border: 2px solid #17251e;
+            border-radius: 22px;
+            background: rgba(255,255,255,.96);
+            box-shadow: 7px 7px 0 rgba(23,37,30,.15);
+        }
+
+        /* Grid kartu */
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 30px 25px;
+        }
+
+        /* Kartu chapter */
+        .chapter-card {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            min-width: 0;
+            padding: 10px;
+            border: 1.5px solid #dce9e1;
+            border-radius: 17px;
+            background: white;
+            color: #17251e;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        .chapter-card:hover {
+            border-color: #48b985;
+            transform: translateY(-5px);
+            box-shadow: 0 7px 18px rgba(40,130,90,.12);
+        }
+
+        /* Kotak thumbnail */
+        .chapter-image {
+            position: relative;
+            display: flex;
+            width: 100%;
+            aspect-ratio: 1 / .85;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1.5px solid #222;
+            border-radius: 13px;
+            background: #e9fbf1;
+        }
+
+        .chapter-icon {
+            font-size: 48px;
+            transition: .2s;
+        }
+
+        .chapter-card:hover .chapter-icon {
+            transform: scale(1.1);
+        }
+
+        .chapter-number {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            display: flex;
+            width: 26px;
+            height: 26px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid #222;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* Informasi chapter */
         .chapter-info {
             flex: 1;
-            min-width: 0;
-        }
-
-        .chapter-info h2 {
-            margin-bottom: 5px;
-            color: #17251e;
-            font-size: 17px;
-        }
-
-        .chapter-info p {
-            margin-bottom: 7px;
-            color: #68736d;
-            font-size: 13px;
-            line-height: 1.5;
-        }
-
-        .chapter-info small {
-            color: #347b58;
-            font-weight: 600;
-        }
-
-        .chapter-empty {
-            padding: 25px;
-            border-radius: 15px;
-            background: white;
-            color: #64736b;
+            padding: 11px 2px 7px;
             text-align: center;
         }
 
-        @media (min-width: 650px) {
-            .chapter-page {
-                padding: 40px 25px 60px;
+        .chapter-name {
+            display: block;
+            min-height: 38px;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+        .chapter-count {
+            display: block;
+            margin-top: 4px;
+            color: #718078;
+            font-size: 11px;
+        }
+
+        /* Tombol bermain */
+        .play-button {
+            display: block;
+            width: 100%;
+            margin-top: 5px;
+            padding: 11px 8px;
+            border-radius: 10px;
+            background: #69cfa1;
+            color: #17251e;
+            font-size: 12px;
+            font-weight: 800;
+            text-align: center;
+            transition: .2s;
+        }
+
+        .chapter-card:hover .play-button {
+            background: #48b985;
+        }
+
+        /* Posisikan chapter kelima di tengah */
+        .chapter-card:last-child:nth-child(5) {
+            grid-column: 2 / span 2;
+            justify-self: center;
+            width: 190px;
+        }
+
+        /* Kosong */
+        .empty-message {
+            grid-column: 1 / -1;
+            padding: 40px 20px;
+            text-align: center;
+            color: #64736b;
+        }
+
+        /* Tablet */
+        @media (max-width: 850px) {
+            .chapter-panel {
+                padding: 25px;
             }
 
-            .chapter-list {
-                grid-template-columns: repeat(2, 1fr);
+            .chapter-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 25px 18px;
+            }
+
+            .chapter-card:last-child:nth-child(5) {
+                grid-column: 2;
+                width: 100%;
+                max-width: 190px;
+            }
+        }
+
+        /* HP */
+        @media (max-width: 560px) {
+            .chapter-page {
+                padding: 20px 13px 35px;
+            }
+
+            .chapter-heading {
+                margin: 30px 0 22px;
+            }
+
+            .chapter-heading p {
+                max-width: 280px;
+                margin: auto;
+                line-height: 1.6;
+            }
+
+            .chapter-panel {
+                min-height: 350px;
+                padding: 18px 12px;
+                border-radius: 17px;
+            }
+
+            .chapter-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 17px 11px;
+            }
+
+            .chapter-card {
+                padding: 7px;
+                border-radius: 13px;
+            }
+
+            .chapter-icon {
+                font-size: 39px;
+            }
+
+            .chapter-number {
+                width: 23px;
+                height: 23px;
+            }
+
+            .chapter-name {
+                font-size: 12px;
+            }
+
+            .chapter-count {
+                font-size: 10px;
+            }
+
+            .play-button {
+                padding: 10px 5px;
+                font-size: 11px;
+            }
+
+            .chapter-card:last-child:nth-child(5) {
+                grid-column: 1 / -1;
+                width: 100%;
+                max-width: 170px;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .brand-label {
+                display: none;
+            }
+
+            .chapter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chapter-card,
+            .chapter-card:last-child:nth-child(5) {
+                grid-column: auto;
+                width: 100%;
+                max-width: 190px;
+                justify-self: center;
             }
         }
     </style>
@@ -152,84 +336,110 @@
 <body>
 
 <div class="chapter-page">
+
     <main class="chapter-container">
 
-        <a href="{{ route('play.index') }}" class="back-link">
-            ← Kembali ke Kategori
-        </a>
+        <header class="chapter-top">
 
-        <header class="chapter-heading">
+            <a href="{{ route('play.index') }}" class="back-button">
+                &lt; Kembali
+            </a>
 
-            <div class="category-icon">
-                @switch($category->slug)
-                    @case('gambar')
-                        🖼️
-                        @break
-
-                    @case('video')
-                        🎬
-                        @break
-
-                    @case('suara')
-                        🎧
-                        @break
-
-                    @default
-                        ✨
-                @endswitch
-            </div>
-
-            <h1>Chapter {{ $category->name }}</h1>
-
-            <p>
-                {{ $category->description }}
-                Pilih chapter yang ingin kamu pelajari!
-            </p>
+            <span class="brand-label">
+                CEKDULU
+            </span>
 
         </header>
 
-        <div class="chapter-summary">
-            <span>Total Chapter</span>
-            <strong>{{ $chapters->count() }} Chapter</strong>
-        </div>
+        <section class="chapter-heading">
 
-        <section class="chapter-list">
+            <h1>Tingkatan {{ $category->name }}</h1>
 
-            @forelse ($chapters as $chapter)
+            <p>
+                Pilih tema dan mulai petualangan belajarmu!
+            </p>
 
-                <article class="chapter-card">
+        </section>
 
-                    <div class="chapter-number">
-                        {{ $chapter->chapter_number }}
+        <section class="chapter-panel">
+
+            <div class="chapter-grid">
+
+                @forelse ($chapters as $chapter)
+
+                    @php
+                        $chapterIcons = [
+                            'hewan' => '🐾',
+                            'manusia' => '👥',
+                            'alam' => '🌿',
+                            'pemandangan' => '🏞️',
+                            'makanan-dan-benda' => '🍎',
+                            'bangunan-dan-tempat' => '🏙️',
+                            'transportasi' => '🚗',
+                            'aktivitas-sehari-hari' => '🏡',
+                            'suara-hewan' => '🐦',
+                            'suara-manusia' => '🗣️',
+                            'musik-dan-instrumen' => '🎵',
+                            'suara-alam' => '🌧️',
+                            'suara-buatan-ai' => '🔊',
+                        ];
+
+                        $icon = $chapterIcons[$chapter->slug] ?? '✨';
+                    @endphp
+
+                    <a
+                        href="{{ route('play.instructions', [
+                            'category' => $category->slug,
+                            'chapter' => $chapter->id
+                        ]) }}"
+                        class="chapter-card"
+                    >
+
+                        <div class="chapter-image">
+
+                            <span class="chapter-number">
+                                {{ $chapter->chapter_number }}
+                            </span>
+
+                            <span class="chapter-icon">
+                                {{ $icon }}
+                            </span>
+
+                        </div>
+
+                        <div class="chapter-info">
+
+                            <span class="chapter-name">
+                                {{ $chapter->name }}
+                            </span>
+
+                            <span class="chapter-count">
+                                {{ $chapter->questions_count }} soal tersedia
+                            </span>
+
+                        </div>
+
+                        <span class="play-button">
+                            Bermain &rarr;
+                        </span>
+
+                    </a>
+
+                @empty
+
+                    <div class="empty-message">
+                        <h3>Belum Ada Chapter</h3>
+                        <p>Chapter untuk kategori ini belum tersedia.</p>
                     </div>
 
-                    <div class="chapter-info">
+                @endforelse
 
-                        <h2>{{ $chapter->name }}</h2>
-
-                        <p>
-                            {{ $chapter->description }}
-                        </p>
-
-                        <small>
-                            {{ $chapter->questions_count }} Soal tersedia
-                        </small>
-
-                    </div>
-
-                </article>
-
-            @empty
-
-                <div class="chapter-empty">
-                    Belum ada chapter yang tersedia.
-                </div>
-
-            @endforelse
+            </div>
 
         </section>
 
     </main>
+
 </div>
 
 </body>
