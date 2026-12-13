@@ -1,116 +1,207 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Play - CekDulu</title>
 
-    <link rel="stylesheet" href="{{ asset('css/play.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+
+    <style>
+        .play-page {
+            min-height: 100vh;
+            padding: 25px 18px 50px;
+            background: #f4fff9;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .play-container {
+            width: 100%;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .play-back {
+            display: inline-block;
+            margin-bottom: 30px;
+            color: #222;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .play-heading {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .play-heading h1 {
+            margin-bottom: 10px;
+            color: #17251e;
+            font-size: clamp(25px, 5vw, 36px);
+        }
+
+        .play-heading p {
+            color: #64736b;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .play-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .play-card {
+            padding: 25px;
+            border: 2px solid #202020;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 5px 5px 0 #202020;
+            text-decoration: none;
+            color: #202020;
+            transition: 0.2s ease;
+        }
+
+        .play-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 7px 7px 0 #202020;
+        }
+
+        .play-icon {
+            display: flex;
+            width: 65px;
+            height: 65px;
+            margin-bottom: 18px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            background: #d9fbe9;
+            font-size: 32px;
+        }
+
+        .play-card h2 {
+            margin-bottom: 8px;
+            font-size: 22px;
+        }
+
+        .play-card p {
+            min-height: 48px;
+            margin-bottom: 18px;
+            color: #68736d;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .play-card small {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #347b58;
+            font-weight: 600;
+        }
+
+        .play-button {
+            display: block;
+            padding: 12px;
+            border-radius: 12px;
+            background: #83efbf;
+            color: #17251e;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .play-empty {
+            padding: 25px;
+            border-radius: 15px;
+            background: white;
+            text-align: center;
+            color: #64736b;
+        }
+
+        @media (min-width: 650px) {
+            .play-page {
+                padding: 40px 25px 60px;
+            }
+
+            .play-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 900px) {
+            .play-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
 </head>
 
-<body class="play-page">
+<body>
 
+<div class="play-page">
     <main class="play-container">
 
-        <!-- TOMBOL KEMBALI -->
-        <a href="{{ route('home') }}" class="back-button">
-            <span>&lt;</span> Kembali
+        <a href="{{ route('home') }}" class="play-back">
+            ← Kembali ke Beranda
         </a>
 
-        <!-- JUDUL HALAMAN -->
         <header class="play-heading">
-            <span class="play-subtitle">SAATNYA BERLATIH</span>
-
-            <h1>Pilih Kategori Kuis</h1>
-
+            <h1>Yuk, Mulai Bermain!</h1>
             <p>
-                Pilih jenis media yang ingin kamu latih.
-                Kenali perbedaan konten AI dan konten asli!
+                Pilih kategori kuis dan uji kemampuanmu
+                dalam membedakan konten asli dengan buatan AI.
             </p>
         </header>
 
-        <!-- DAFTAR KATEGORI -->
         <section class="play-grid">
 
-            <!-- KUIS VIDEO -->
-            <a href="{{ url('/play/video') }}" class="play-card">
+            @forelse ($categories as $category)
 
-                <div class="play-icon">🎬</div>
+                @php
+                    $icons = [
+                        'gambar' => '🖼️',
+                        'video' => '🎬',
+                        'suara' => '🎧',
+                    ];
 
-                <h2>Video AI</h2>
+                    $icon = $icons[$category->slug] ?? '✨';
+                @endphp
 
-                <p>
-                    Kenali perbedaan video asli
-                    dan video hasil kecerdasan buatan.
-                </p>
+                <a
+                    href="{{ route('play.chapters', ['category' => $category->slug]) }}"
+                    class="play-card"
+                >
+                    <div class="play-icon">
+                        {{ $icon }}
+                    </div>
 
-                <span class="chapter-info">
-                    5 Chapter · 50 Soal
-                </span>
+                    <h2>{{ $category->name }}</h2>
 
-                <span class="play-button">
-                    Mulai Bermain
-                </span>
+                    <p>
+                        {{ $category->description }}
+                    </p>
 
-            </a>
+                    <small>
+                        {{ $category->chapters_count }} Chapter tersedia
+                    </small>
 
-            <!-- KUIS GAMBAR -->
-            <a href="{{ url('/play/gambar') }}" class="play-card">
+                    <span class="play-button">
+                        Pilih Kategori →
+                    </span>
+                </a>
 
-                <div class="play-icon">🖼️</div>
+            @empty
 
-                <h2>Gambar</h2>
+                <div class="play-empty">
+                    Belum ada kategori kuis yang tersedia.
+                </div>
 
-                <p>
-                    Kenali gambar AI melalui tema
-                    hewan, manusia, alam, dan lainnya.
-                </p>
-
-                <span class="chapter-info">
-                    5 Chapter · 50 Soal
-                </span>
-
-                <span class="play-button">
-                    Mulai Bermain
-                </span>
-
-            </a>
-
-            <!-- KUIS SUARA -->
-            <a href="{{ url('/play/suara') }}" class="play-card">
-
-                <div class="play-icon">📢</div>
-
-                <h2>Suara</h2>
-
-                <p>
-                    Latih kemampuan membedakan
-                    suara asli dan suara buatan AI.
-                </p>
-
-                <span class="chapter-info">
-                    5 Chapter · 50 Soal
-                </span>
-
-                <span class="play-button">
-                    Mulai Bermain
-                </span>
-
-            </a>
+            @endforelse
 
         </section>
 
-        <!-- INFORMASI -->
-        <footer class="play-footer">
-            <p>
-                Selesaikan setiap chapter dan tingkatkan
-                kemampuanmu bersama CekDulu.
-            </p>
-        </footer>
-
     </main>
+</div>
 
 </body>
 </html>
