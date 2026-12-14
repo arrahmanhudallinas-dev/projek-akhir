@@ -1788,3 +1788,24 @@ body.cekdulu-home .cd-footer {
         background-position: center top !important;
     }
 }
+
+
+/* IDENTITAS PENGGUNA DI NAVBAR */
+.cd-user-name {
+    font-weight: 700;
+    color: #245b49;
+    font-size: 15px;
+}
+
+/* FORM LOGOUT */
+.cd-nav-buttons form {
+    margin: 0;
+}
+
+/* TOMBOL LOGOUT */
+.cd-nav-buttons form button {
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    border: none;
+}

@@ -30,21 +30,64 @@
         <!-- Menu navigasi -->
         <nav class="cd-nav-menu">
             <a href="#materi-pengenalan">Materi</a>
-            <a href="{{ route('play.index') }}">Kuis</a>
+            @auth
+                @if (Auth::user()->role === 'player')
+                    <a href="{{ route('play.index') }}">Play</a>
+                @endif
+            @endauth
             <a href="#kuis">Simulasi</a>
             <a href="#kontak">Kontak</a>
         </nav>
 
-        <!-- Tombol daftar dan masuk -->
+                
+        <!-- Tombol navigasi berdasarkan status login -->
         <div class="cd-nav-buttons">
-            <a href="{{ route('register') }}" class="cd-btn-register">
-                Daftar
-            </a>
 
-            <a href="{{ route('login') }}" class="cd-btn-login">
-                Masuk
-            </a>
+            @auth
+
+                <!-- Menampilkan identitas pengguna -->
+                <span class="cd-user-name">
+                    @if (Auth::user()->role === 'admin')
+                        Admin
+                    @else
+                         {{ Auth::user()->name }}
+                    @endif
+                </span>
+
+                <!-- Tombol Play -->
+                @if (Auth::user()->role === 'player')
+                    <a href="{{ route('play.index') }}" class="cd-btn-register">
+                        Play
+                    </a>
+                @else
+                    <a href="{{ route('admin.dashboard') }}" class="cd-btn-register">
+                        Dashboard
+                    </a>
+                @endif
+
+                <!-- Tombol Logout -->
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="cd-btn-login">
+                        Logout
+                    </button>
+                </form>
+
+            @else
+
+                <!-- Jika belum login -->
+                <a href="{{ route('register') }}" class="cd-btn-register">
+                    Daftar
+                </a>
+
+                <a href="{{ route('login') }}" class="cd-btn-login">
+                    Masuk
+                </a>
+
+            @endauth
+
         </div>
+
 
     </header>
 
