@@ -138,6 +138,56 @@
             box-shadow: 0 7px 18px rgba(40,130,90,.12);
         }
 
+        /* Tampilan chapter yang masih dikunci */
+        .chapter-card-locked {
+            cursor: not-allowed;
+            background: #f8fbf9;
+            border-color: #e3ebe6;
+        }
+
+        .chapter-card-locked:hover {
+            border-color: #e3ebe6;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .chapter-card-locked .chapter-image {
+            background: #f0f4f1;
+        }
+
+        .chapter-card-locked .chapter-icon {
+            filter: grayscale(1);
+            opacity: .48;
+        }
+
+        .chapter-card-locked:hover .chapter-icon {
+            transform: none;
+        }
+
+        .lock-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            display: flex;
+            width: 29px;
+            height: 29px;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #d8e0db;
+            border-radius: 50%;
+            background: white;
+            font-size: 14px;
+        }
+
+        .chapter-card-locked .play-button {
+            background: #e8eeea;
+            color: #77827b;
+        }
+
+        .chapter-card-locked:hover .play-button {
+            background: #e8eeea;
+        }
+
         /* Kotak thumbnail */
         .chapter-image {
             position: relative;
@@ -387,13 +437,21 @@
                         $icon = $chapterIcons[$chapter->slug] ?? '✨';
                     @endphp
 
-                    <a
-                        href="{{ route('play.instructions', [
-                            'category' => $category->slug,
-                            'chapter' => $chapter->id
-                        ]) }}"
-                        class="chapter-card"
-                    >
+                    @if ((int) $chapter->questions_count > 0)
+                        <a
+                            href="{{ route('play.instructions', [
+                                'category' => $category->slug,
+                                'chapter' => $chapter->id
+                            ]) }}"
+                            class="chapter-card"
+                        >
+                    @else
+                        <div
+                            class="chapter-card chapter-card-locked"
+                            aria-disabled="true"
+                            title="Materi ini belum tersedia"
+                        >
+                    @endif
 
                         <div class="chapter-image">
 
@@ -404,6 +462,12 @@
                             <span class="chapter-icon">
                                 {{ $icon }}
                             </span>
+
+                            @if ((int) $chapter->questions_count === 0)
+                                <span class="lock-badge" aria-label="Terkunci">
+                                    🔒
+                                </span>
+                            @endif
 
                         </div>
 
@@ -419,11 +483,21 @@
 
                         </div>
 
-                        <span class="play-button">
-                            Bermain &rarr;
-                        </span>
+                        @if ((int) $chapter->questions_count > 0)
+                            <span class="play-button">
+                                Bermain 
+                            </span>
+                        @else
+                            <span class="play-button" aria-hidden="true">
+                                🔒 Segera Hadir
+                            </span>
+                        @endif
 
-                    </a>
+                    @if ((int) $chapter->questions_count > 0)
+                        </a>
+                    @else
+                        </div>
+                    @endif
 
                 @empty
 

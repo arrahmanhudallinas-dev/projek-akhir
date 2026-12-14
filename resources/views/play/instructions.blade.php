@@ -141,8 +141,14 @@
             color: #17251e;
             font-size: 16px;
             font-weight: 800;
-            cursor: not-allowed;
-            opacity: 0.65;
+            cursor: pointer;
+            opacity: 1;
+            transition: .2s ease;
+        }
+
+        .start-button:hover {
+            background: #69cfa1;
+            transform: translateY(-2px);
         }
 
         .notice {
@@ -265,7 +271,7 @@
                 </form>
 
                 <p class="notice">
-                    Tombol mulai akan diaktifkan setelah halaman pengerjaan kuis dibuat.
+                    Semangat! Kerjakan semua soal dan raih hasil terbaikmu.
                 </p>
 
             @else
