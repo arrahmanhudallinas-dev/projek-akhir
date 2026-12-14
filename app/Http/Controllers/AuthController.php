@@ -20,6 +20,7 @@ class AuthController extends Controller
 
     
     
+    
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -27,7 +28,6 @@ class AuthController extends Controller
             'password' => ['required'],
         ]);
 
-        // Memeriksa email dan password
         if (!Auth::attempt($credentials)) {
             return back()
                 ->withErrors([
@@ -36,13 +36,28 @@ class AuthController extends Controller
                 ->onlyInput('email');
         }
 
-        // Memperbarui session setelah login
         $request->session()->regenerate();
 
-        // Kembali ke halaman utama
-        return redirect()->route('home')
-            ->with('success', 'Berhasil masuk ke CekDulu!');
+        // Periksa role pengguna
+        if (Auth::user()->role === 'admin') {
+            return redirect()->route('admin.dashboard')
+                ->with('success', 'Selamat datang Admin!');
+        }
+
+        if (Auth::user()->role === 'player') {
+            return redirect()->intended(route('home'))
+                ->with('success', 'Berhasil masuk ke CekDulu!');
+        }
+
+        // Jika role tidak dikenali
+        Auth::logout();
+
+        return redirect()->route('login')
+            ->withErrors([
+                'email' => 'Role akun tidak dikenali.',
+            ]);
     }
+
 
     // ==============================
     // DAFTAR
