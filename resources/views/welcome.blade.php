@@ -21,7 +21,7 @@
         <!-- Logo CekDulu -->
         <a href="#beranda" class="cd-logo" aria-label="CekDulu - Beranda">
             <img
-                src="{{ asset('images/logo.png') }}"
+                src="{{ asset('images/Logo.png') }}"
                 alt="Logo CekDulu"
                 class="cd-logo-image"
             >
@@ -142,7 +142,7 @@
         <!-- BAGIAN PENGENALAN MATERI -->
         <section id="materi-pengenalan" class="cd-intro">
 
-            <!-- Ilustrasi karakter dengan card -->
+            <!-- Ilustrasi karakter -->
             <div class="cd-intro-image">
 
                 <img
@@ -151,7 +151,6 @@
                 >
 
             </div>
-
 
             <!-- Penjelasan mengenai kecerdasan buatan -->
             <div class="cd-intro-content">
@@ -202,7 +201,6 @@
                 <p id="quiz-counter">Latihan 1 dari 3</p>
 
             </div>
-
 
             <!-- Pilihan gambar untuk kuis -->
             <div class="quiz-content">
@@ -256,7 +254,6 @@
 
             </div>
 
-
             <!-- Menampilkan penjelasan jawaban -->
             <div id="quiz-feedback" class="quiz-feedback" hidden>
 
@@ -273,7 +270,6 @@
                 </button>
 
             </div>
-
 
             <!-- Menampilkan hasil akhir kuis -->
             <div id="quiz-result" class="quiz-result" hidden>
@@ -298,41 +294,153 @@
         <!-- BAGIAN KONTAK -->
         <section id="kontak" class="cd-contact">
 
-            <span class="subtitle">HUBUNGI KAMI</span>
+            <div class="contact-card">
 
-            <h2>Belajar Mengenali AI Bersama CekDulu</h2>
+                <h2>Kontak</h2>
 
-            <p>
-                Mari tingkatkan pemahaman mengenai kecerdasan buatan
-                agar lebih bijak dalam menerima informasi digital.
-            </p>
+                <div class="contact-content">
 
-            <a href="#beranda" class="cd-btn-primary">
-                Kembali ke Atas
-            </a>
+                    <!-- Ilustrasi karakter -->
+                    <div class="contact-illustration">
+
+                        <img
+                            src="{{ asset('images/KKK.png') }}"
+                            alt="Ilustrasi karakter CekDulu"
+                        >
+
+                    </div>
+
+                    <!-- Form kontak -->
+                    <form
+                        class="contact-form"
+                        action="mailto:CekDulu@gmail.com"
+                        method="POST"
+                        enctype="text/plain"
+                    >
+
+                        <input
+                            type="text"
+                            name="Nama"
+                            placeholder="Nama Kamu"
+                            required
+                        >
+
+                        <input
+                            type="email"
+                            name="Email"
+                            placeholder="Email"
+                            required
+                        >
+
+                        <!-- Pesan dan tombol kirim -->
+                        <div class="contact-message">
+
+                            <textarea
+                                name="Pesan"
+                                placeholder="Ketik pesan kamu"
+                                required
+                            ></textarea>
+
+                            <button type="submit">
+                                Kirim Pesan
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
 
         </section>
 
     </main>
 
 
-    <!-- FOOTER -->
+    <!-- FOOTER CEKDULU -->
     <footer class="cd-footer">
 
-        <img
-            src="{{ asset('images/Logo.png') }}"
-            alt="Logo CekDulu"
-            class="cd-footer-logo"
-        >
+        <div class="footer-container">
 
-        <p>
-            Media pembelajaran untuk mengenali konten
-            hasil kecerdasan buatan.
-        </p>
+            <!-- Identitas CekDulu -->
+            <div class="footer-brand">
 
-        <small>
-            &copy; 2026 CekDulu. All Rights Reserved.
-        </small>
+                <!-- Logo CekDulu -->
+                <img
+                    src="{{ asset('images/Logo.png') }}"
+                    alt="Logo CekDulu"
+                    class="footer-logo"
+                >
+
+                <p>
+                    Media pembelajaran interaktif untuk membantu
+                    masyarakat mengenali gambar hasil Artificial
+                    Intelligence (AI) dan gambar asli.
+                </p>
+
+            </div>
+
+
+            <!-- Menu navigasi footer -->
+            <div class="footer-links">
+
+                <h3>Jelajahi</h3>
+
+                <a href="#beranda">Beranda</a>
+
+                <a href="#materi-pengenalan">Materi Pembelajaran</a>
+
+                <a href="{{ route('play.index') }}">Mulai Kuis</a>
+
+                <a href="#kuis">Kuis Singkat</a>
+
+            </div>
+
+
+            <!-- Informasi kontak -->
+            <div class="footer-contact">
+
+                <h3>Hubungi Kami</h3>
+
+                <div class="footer-contact-item">
+                    <span>Email</span>
+                    <a href="mailto:CekDulu@gmail.com">
+                        CekDulu@gmail.com
+                    </a>
+                </div>
+
+                <div class="footer-contact-item">
+                    <span>Telepon</span>
+                    <a href="tel:085248631862">
+                        085248631862
+                    </a>
+                </div>
+
+                <div class="footer-contact-item">
+                    <span>Alamat</span>
+                    <p>
+                        Banjarmasin, Kalimantan Selatan
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Copyright -->
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 CekDulu. All Rights Reserved.
+            </p>
+
+            <p>
+                Belajar cerdas, kenali sebelum percaya.
+            </p>
+
+        </div>
 
     </footer>
 
