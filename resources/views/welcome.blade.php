@@ -29,14 +29,17 @@
 
         <!-- Menu navigasi -->
         <nav class="cd-nav-menu">
+
             <a href="#materi-pengenalan">Materi</a>
-            @auth
-                @if (Auth::user()->role === 'player')
-                    <a href="{{ route('play.index') }}">Play</a>
-                @endif
-            @endauth
+
+            <!-- Menu Kuis menuju halaman Play -->
+            <a href="{{ route('play.index') }}">Kuis</a>
+
+            <!-- Simulasi menuju kuis singkat di landing page -->
             <a href="#kuis">Simulasi</a>
+
             <a href="#kontak">Kontak</a>
+
         </nav>
 
                 
