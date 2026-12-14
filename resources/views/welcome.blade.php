@@ -9,64 +9,22 @@
 
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
-    <style>
-        /* ==========================================
-           [UBAHAN DEMO 1] BACKGROUND LANDING PAGE
-
-           Menggunakan gambar latarPutih.png
-           yang disimpan di public/images.
-
-           Cover    = gambar memenuhi area halaman.
-           Center   = gambar berada di tengah.
-           No-repeat = gambar tidak diulang.
-           Fixed    = gambar tetap saat halaman discroll.
-        ========================================== */
-
-        html {
-            background-color: #ffffff;
-        }
-
-        body.cekdulu-home {
-            background-color: #ffffff !important;
-            background-image: url("{{ asset('images/latarPutih.png') }}") !important;
-            background-size: cover !important;
-            background-position: center top !important;
-            background-repeat: no-repeat !important;
-            background-attachment: fixed !important;
-        }
-
-        /* Membuat section transparan agar background terlihat */
-        .cd-navbar,
-        .cd-hero,
-        .cd-intro,
-        .cd-quickquiz,
-        .cd-contact,
-        .cd-footer {
-            background: transparent !important;
-        }
-
-        /* Menjaga area gambar kuis tetap terlihat */
-        .cd-quickquiz .quiz-image {
-            background-color: #f1f1f1;
-        }
-
-    </style>
-
+    <!-- Menghubungkan JavaScript untuk kuis singkat -->
     <script src="{{ asset('js/quiz.js') }}" defer></script>
 </head>
 
 <body class="cekdulu-home">
 
-    <!-- ==========================================
-         NAVBAR / MENU NAVIGASI
-    ========================================== -->
-
+    <!-- NAVBAR -->
     <header class="cd-navbar">
 
         <!-- Logo CekDulu -->
-        <a href="#beranda" class="cd-logo">
-            <span class="cd-logo-icon">C</span>
-            <span>Cek<span>Dulu</span></span>
+        <a href="#beranda" class="cd-logo" aria-label="CekDulu - Beranda">
+            <img
+                src="{{ asset('images/logo.png') }}"
+                alt="Logo CekDulu"
+                class="cd-logo-image"
+            >
         </a>
 
         <!-- Menu navigasi -->
@@ -79,7 +37,6 @@
 
         <!-- Tombol daftar dan masuk -->
         <div class="cd-nav-buttons">
-
             <a href="{{ route('register') }}" class="cd-btn-register">
                 Daftar
             </a>
@@ -87,7 +44,6 @@
             <a href="{{ route('login') }}" class="cd-btn-login">
                 Masuk
             </a>
-
         </div>
 
     </header>
@@ -95,10 +51,7 @@
 
     <main>
 
-        <!-- ==========================================
-             BAGIAN 1: BERANDA / HERO
-        ========================================== -->
-
+        <!-- BAGIAN BERANDA -->
         <section id="beranda" class="cd-hero">
 
             <div class="cd-hero-content">
@@ -115,7 +68,7 @@
                     informasi palsu.
                 </p>
 
-                <!-- Tombol utama pada halaman beranda -->
+                <!-- Tombol utama halaman -->
                 <div class="cd-hero-buttons">
 
                     <a href="{{ route('play.index') }}" class="cd-btn-primary">
@@ -130,8 +83,7 @@
 
             </div>
 
-
-            <!-- Ilustrasi hero -->
+            <!-- Gambar ilustrasi beranda -->
             <div class="cd-hero-image">
 
                 <img
@@ -144,25 +96,21 @@
         </section>
 
 
-
-        <!-- ==========================================
-             BAGIAN 2: PENGENALAN MATERI
-        ========================================== -->
-
+        <!-- BAGIAN PENGENALAN MATERI -->
         <section id="materi-pengenalan" class="cd-intro">
 
-            <!-- Gambar ilustrasi materi -->
+            <!-- Ilustrasi karakter dengan card -->
             <div class="cd-intro-image">
 
                 <img
-                    src="{{ asset('images/ilustrasi-cekdulu.png') }}"
-                    alt="Ilustrasi kecerdasan buatan"
+                    src="{{ asset('images/iconLogoA.png') }}"
+                    alt="Ilustrasi karakter CekDulu"
                 >
 
             </div>
 
 
-            <!-- Penjelasan materi AI -->
+            <!-- Penjelasan mengenai kecerdasan buatan -->
             <div class="cd-intro-content">
 
                 <h2>Apa Itu Kecerdasan Buatan?</h2>
@@ -183,8 +131,9 @@
                     oleh konten buatan AI yang dianggap sebagai kejadian nyata.
                 </p>
 
-                <a href="#kuis" class="cd-intro-link">
-                    Coba kemampuanmu →
+                <!-- Tombol untuk mencoba kemampuan -->
+                <a href="#kuis" class="cd-btn-primary">
+                    Coba kemampuanmu
                 </a>
 
             </div>
@@ -192,15 +141,7 @@
         </section>
 
 
-
-        <!-- ==========================================
-             BAGIAN 3: KUIS SINGKAT
-
-             Kuis ini tetap dipertahankan.
-             Interaksi menggunakan file js/quiz.js.
-             Terdapat 3 soal latihan.
-        ========================================== -->
-
+        <!-- BAGIAN KUIS SINGKAT -->
         <section id="kuis" class="quiz-section cd-quickquiz">
 
             <div class="quiz-heading">
@@ -220,13 +161,10 @@
             </div>
 
 
-            <!-- ======================================
-                 AREA PILIHAN GAMBAR
-            ======================================= -->
-
+            <!-- Pilihan gambar untuk kuis -->
             <div class="quiz-content">
 
-                <!-- GAMBAR KIRI -->
+                <!-- Gambar pilihan kiri -->
                 <div class="quiz-item">
 
                     <div class="quiz-image">
@@ -242,16 +180,15 @@
                     <button
                         type="button"
                         class="quiz-answer"
-                        data-answer="left">
-
+                        data-answer="left"
+                    >
                         GAMBAR INI ADALAH AI
-
                     </button>
 
                 </div>
 
 
-                <!-- GAMBAR KANAN -->
+                <!-- Gambar pilihan kanan -->
                 <div class="quiz-item">
 
                     <div class="quiz-image">
@@ -267,10 +204,9 @@
                     <button
                         type="button"
                         class="quiz-answer"
-                        data-answer="right">
-
+                        data-answer="right"
+                    >
                         GAMBAR INI ADALAH AI
-
                     </button>
 
                 </div>
@@ -278,11 +214,7 @@
             </div>
 
 
-
-            <!-- ======================================
-                 UMPAN BALIK JAWABAN
-            ======================================= -->
-
+            <!-- Menampilkan penjelasan jawaban -->
             <div id="quiz-feedback" class="quiz-feedback" hidden>
 
                 <h3 id="feedback-title"></h3>
@@ -292,20 +224,15 @@
                 <button
                     type="button"
                     id="next-question"
-                    class="btn btn-primary">
-
+                    class="btn btn-primary"
+                >
                     Soal Berikutnya
-
                 </button>
 
             </div>
 
 
-
-            <!-- ======================================
-                 HASIL AKHIR KUIS
-            ======================================= -->
-
+            <!-- Menampilkan hasil akhir kuis -->
             <div id="quiz-result" class="quiz-result" hidden>
 
                 <h2>Tes Selesai!</h2>
@@ -315,10 +242,9 @@
                 <button
                     type="button"
                     id="restart-quiz"
-                    class="btn btn-primary">
-
+                    class="btn btn-primary"
+                >
                     Ulangi Tes
-
                 </button>
 
             </div>
@@ -326,11 +252,7 @@
         </section>
 
 
-
-        <!-- ==========================================
-             BAGIAN 4: KONTAK
-        ========================================== -->
-
+        <!-- BAGIAN KONTAK -->
         <section id="kontak" class="cd-contact">
 
             <span class="subtitle">HUBUNGI KAMI</span>
@@ -351,14 +273,14 @@
     </main>
 
 
-
-    <!-- ==========================================
-         FOOTER
-    ========================================== -->
-
+    <!-- FOOTER -->
     <footer class="cd-footer">
 
-        <h3>Cek<span>Dulu</span></h3>
+        <img
+            src="{{ asset('images/Logo.png') }}"
+            alt="Logo CekDulu"
+            class="cd-footer-logo"
+        >
 
         <p>
             Media pembelajaran untuk mengenali konten

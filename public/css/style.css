@@ -54,7 +54,6 @@ button {
 }
 
 /* Pola garis seperti desain referensi */
-
 .section-container::before {
     content: "";
     position: absolute;
@@ -816,7 +815,6 @@ body {
 }
 
 
-
 /* =========================================
    CEKDULU - DESAIN HALAMAN UTAMA BARU
 ========================================= */
@@ -1474,8 +1472,12 @@ body.cekdulu-home {
     margin: 0 !important;
     padding: 0 !important;
 
-    background: #ffffff !important;
-    overflow-x: hidden;
+    background-color: #ffffff !important;
+    background-image: url('/images/LatarPutih.png') !important;
+    background-size: cover !important;
+    background-position: center top !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
 }
 
 /* Semua bagian halaman memenuhi lebar layar */
@@ -1491,7 +1493,7 @@ body.cekdulu-home {
     margin-right: 0 !important;
 }
 
-/* Tetap beri jarak isi agar tidak menempel ke pinggir */
+/* Tetap memberi jarak isi agar tidak menempel ke pinggir */
 .cd-navbar {
     padding-left: 5%;
     padding-right: 5%;
@@ -1513,9 +1515,7 @@ body.cekdulu-home {
 }
 
 
-
-/* MEMPERBAIKI CARD ILUSTRASI HERO AGAR TIDAK DOUBLE */
-
+/* Memperbaiki card ilustrasi hero agar tidak double */
 .cd-hero-image {
     width: 100%;
     max-width: 400px;
@@ -1654,5 +1654,137 @@ body.cekdulu-home {
     .cd-logout-button {
         padding: 7px 10px;
         font-size: 11px;
+    }
+}
+
+
+/* ========================================
+   PERAPIAN HALAMAN UTAMA CEKDULU
+======================================== */
+
+/* Gambar latar landing page */
+body.cekdulu-home {
+    background-color: #ffffff !important;
+    background-image: url('/images/LatarPutih.png') !important;
+
+    /* Menyesuaikan gambar dengan lebar layar */
+    background-size: 100% auto !important;
+
+    background-position: center top !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+
+
+/* Membiarkan gambar latar terlihat di belakang bagian halaman */
+body.cekdulu-home .cd-navbar,
+body.cekdulu-home .cd-hero,
+body.cekdulu-home .cd-intro,
+body.cekdulu-home .cd-quickquiz,
+body.cekdulu-home .cd-contact,
+body.cekdulu-home .cd-footer {
+    background: transparent !important;
+}
+
+/* Ukuran logo gambar pada navbar */
+.cd-logo-image {
+    display: block;
+    width: auto;
+    height: 62px;
+    max-width: 180px;
+    object-fit: contain;
+}
+
+/* Ukuran logo gambar pada footer */
+.cd-footer-logo {
+    display: block;
+    width: auto;
+    height: 38px;
+    max-width: 160px;
+    margin: 0 auto 12px;
+    object-fit: contain;
+}
+
+/* Mempertahankan card hijau pada ilustrasi materi */
+.cd-intro-image {
+    background: #83efbd !important;
+    border: 2px solid #111111;
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 #111111;
+    overflow: hidden;
+}
+
+.cd-intro-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Tombol Coba kemampuanmu mengikuti tombol utama */
+.cd-intro-content .cd-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 6px;
+    min-height: 43px;
+    padding: 10px 17px;
+    background: #83efbd;
+    border: 2px solid #111111;
+    border-radius: 12px;
+    box-shadow: 3px 3px 0 #111111;
+    color: #111111;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.cd-intro-content .cd-btn-primary:hover {
+    background: #48d99a;
+    transform: translateY(-2px);
+}
+
+/* Menghilangkan card pada ilustrasi materi */
+.cd-intro-image {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+
+
+/* Memperbesar ilustrasi karakter */
+.cd-intro-image {
+    width: 330px !important;
+    height: 330px !important;
+}
+
+/* Mengatur gambar agar tetap proporsional */
+.cd-intro-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Ukuran untuk HP */
+@media (max-width: 600px) {
+    .cd-intro-image {
+        width: 270px !important;
+        height: 270px !important;
+    }
+}
+
+
+/* Penyesuaian logo dan latar pada layar HP */
+@media (max-width: 600px) {
+    .cd-logo-image {
+        height: 43px;
+        max-width: 150px;
+    }
+
+    body.cekdulu-home {
+        background-attachment: scroll !important;
+        background-position: center top !important;
     }
 }

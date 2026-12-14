@@ -12,14 +12,19 @@
         <!-- BAGIAN KIRI: LOGO DAN ILUSTRASI -->
         <div class="login-illustration">
 
+            <!-- Logo CekDulu -->
             <a href="{{ route('home') }}" class="login-logo">
-                <span class="logo-icon">C</span>
-                <span>Cek<span>Dulu</span></span>
+                <img
+                    src="{{ asset('images/Logo.png') }}"
+                    alt="Logo CekDulu"
+                    class="login-logo-image"
+                >
             </a>
 
+            <!-- logo kiri -->
             <div class="illustration-image">
                 <img
-                    src="{{ asset('images/ilustrasi-cekdulu.png') }}"
+                    src="{{ asset('images/ilustrasiIcon.png') }}"
                     alt="Ilustrasi CekDulu"
                 >
             </div>
