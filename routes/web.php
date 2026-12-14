@@ -88,6 +88,9 @@ Route::middleware(['auth', 'player'])->group(function () {
         '/play/{category:slug}/quiz/{attempt}',
         [QuizController::class, 'show']
     )->name('play.quiz');
+    // Menampilkan hasil akhir kuis
+    Route::get('/play/{category:slug}/result/{attempt}', [QuizController::class, 'result'])
+    ->name('play.result');
 
     // Mengirim jawaban
     Route::post(

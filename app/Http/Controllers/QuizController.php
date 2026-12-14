@@ -143,6 +143,48 @@ class QuizController extends Controller
         ));
     }
 
+
+        // Menampilkan hasil akhir kuis
+    public function result(
+        MediaCategory $category,
+        QuizAttempt $attempt
+    ): View {
+        abort_unless(
+            $category->is_active &&
+            $attempt->chapter->media_category_id == $category->id &&
+            $attempt->status === 'completed',
+            404
+        );
+
+        // Memastikan hasil kuis hanya bisa dilihat pemiliknya
+        abort_unless(
+            (int) $attempt->user_id === (int) Auth::id(),
+            404
+        );
+
+        $answers = $attempt->quizAnswers()
+            ->with(['question.options'])
+            ->orderBy('id')
+            ->get();
+
+        $totalQuestions = (int) $attempt->total_questions;
+        $correctAnswers = (int) $attempt->correct_answers;
+        $wrongAnswers = (int) $attempt->wrong_answers;
+        $score = (int) ($attempt->score ?? 0);
+
+        return view('play.result', compact(
+            'category',
+            'attempt',
+            'answers',
+            'totalQuestions',
+            'correctAnswers',
+            'wrongAnswers',
+            'score'
+        ));
+    }
+
+    // Memeriksa dan menyimpan jawaban pemain
+    
     // Memeriksa dan menyimpan jawaban pemain
     public function answer(
         Request $request,
@@ -166,6 +208,7 @@ class QuizController extends Controller
             abort_unless($attempt->user_id === null, 404);
         }
 
+        // Validasi jawaban
         $validated = $request->validate([
             'question_id' => [
                 'required',
@@ -204,28 +247,64 @@ class QuizController extends Controller
         }
 
         $isCorrect = (bool) $option->is_correct;
+        $totalQuestions = (int) $attempt->total_questions;
 
+        $isCompleted = false;
+
+        // Menyimpan jawaban dan memperbarui hasil percobaan
         DB::transaction(function () use (
             $attempt,
             $question,
             $option,
-            $isCorrect
+            &$isCompleted,
+            $totalQuestions
         ) {
             $attempt->quizAnswers()->create([
                 'question_id' => $question->id,
                 'selected_option_id' => $option->id,
                 'selected_option_text' => $option->option_text,
-                'is_correct' => $isCorrect,
+                'is_correct' => (bool) $option->is_correct,
                 'answered_at' => now(),
             ]);
 
-            if ($isCorrect) {
-                $attempt->increment('correct_answers');
-            } else {
-                $attempt->increment('wrong_answers');
-            }
+            // Menghitung ulang jawaban benar dan salah
+            $correctAnswers = $attempt->quizAnswers()
+                ->where('is_correct', true)
+                ->count();
+
+            $answeredQuestions = $attempt->quizAnswers()->count();
+
+            $wrongAnswers = $answeredQuestions - $correctAnswers;
+
+            // Memeriksa apakah semua soal sudah dijawab
+            $isCompleted = $totalQuestions > 0 &&
+                $answeredQuestions >= $totalQuestions;
+
+            // Menghitung nilai akhir jika kuis selesai
+            $score = $isCompleted
+                ? (int) round(
+                    ($correctAnswers / $totalQuestions) * 100
+                )
+                : null;
+
+            $attempt->update([
+                'correct_answers' => $correctAnswers,
+                'wrong_answers' => $wrongAnswers,
+                'status' => $isCompleted ? 'completed' : 'in_progress',
+                'score' => $score,
+                'completed_at' => $isCompleted ? now() : null,
+            ]);
         });
 
+        // Jika semua soal selesai, tampilkan halaman hasil
+        if ($isCompleted) {
+            return redirect()->route('play.result', [
+                'category' => $category->slug,
+                'attempt' => $attempt->id,
+            ]);
+        }
+
+        // Jika belum selesai, kembali ke halaman pengerjaan kuis
         return redirect()->route('play.quiz', [
             'category' => $category->slug,
             'attempt' => $attempt->id,
@@ -238,4 +317,5 @@ class QuizController extends Controller
             'is_correct' => $isCorrect,
         ]);
     }
+
 }
