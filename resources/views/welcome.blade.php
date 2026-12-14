@@ -27,15 +27,62 @@
             <a href="#kontak">Kontak</a>
         </nav>
 
+       
         <div class="cd-nav-buttons">
-            <a href="{{ route('register') }}" class="cd-btn-register">
-                Daftar
-            </a>
 
-            <a href="{{ route('login') }}" class="cd-btn-login">
-                Masuk
-            </a>
+            @auth
+
+                <div class="cd-user-info">
+
+                    <span class="cd-user-name">
+                        Halo, {{ auth()->user()->name }}
+                    </span>
+
+                    @if(auth()->user()->role === 'admin')
+                        <span class="cd-role-badge admin-badge">
+                            ADMIN
+                        </span>
+                    @else
+                        <span class="cd-role-badge player-badge">
+                            PLAYER
+                        </span>
+                    @endif
+
+                </div>
+
+                @if(auth()->user()->role === 'admin')
+                    <a href="{{ route('admin.dashboard') }}"
+                    class="cd-account-button">
+                        Dashboard
+                    </a>
+                @else
+                    <a href="{{ route('play.index') }}"
+                    class="cd-account-button">
+                        Play
+                    </a>
+                @endif
+
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="cd-logout-button">
+                        Keluar
+                    </button>
+                </form>
+
+            @else
+
+                <a href="{{ route('register') }}" class="cd-btn-register">
+                    Daftar
+                </a>
+
+                <a href="{{ route('login') }}" class="cd-btn-login">
+                    Masuk
+                </a>
+
+            @endauth
+
         </div>
+
 
     </header>
 

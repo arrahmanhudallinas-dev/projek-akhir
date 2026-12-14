@@ -56,53 +56,54 @@ Route::post('/keluar', [AuthController::class, 'logout'])
     ->name('logout');
 
 
+
 // ==============================
-// PLAY PAY
+// PLAY PAY - KHUSUS PLAYER
 // ==============================
 
-// Halaman utama Play
-Route::get('/play', [PlayController::class, 'index'])
-    ->name('play.index');
+Route::middleware(['auth', 'player'])->group(function () {
 
-// Halaman Chapter
-Route::get('/play/{category:slug}', [PlayController::class, 'chapters'])
-    ->name('play.chapters');
+    // Halaman utama Play
+    Route::get('/play', [PlayController::class, 'index'])
+        ->name('play.index');
 
-// Halaman instruksi sebelum mengerjakan kuis
-Route::get(
-    '/play/{category:slug}/chapter/{chapter}/instructions',
-    [QuizController::class, 'instructions']
-)->name('play.instructions');
+    // Halaman Chapter
+    Route::get('/play/{category:slug}', [PlayController::class, 'chapters'])
+        ->name('play.chapters');
 
-// Memulai percobaan kuis
-Route::post(
-    '/play/{category:slug}/chapter/{chapter}/start',
-    [QuizController::class, 'start']
-)->name('play.start');
+    // Halaman instruksi
+    Route::get(
+        '/play/{category:slug}/chapter/{chapter}/instructions',
+        [QuizController::class, 'instructions']
+    )->name('play.instructions');
 
-// Membuka halaman pengerjaan kuis
-Route::get(
-    '/play/{category:slug}/quiz/{attempt}',
-    [QuizController::class, 'show']
-)->name('play.quiz');
+    // Memulai kuis
+    Route::post(
+        '/play/{category:slug}/chapter/{chapter}/start',
+        [QuizController::class, 'start']
+    )->name('play.start');
 
-// Mengirim jawaban kuis
-Route::post(
-    '/play/{category:slug}/quiz/{attempt}/answer',
-    [QuizController::class, 'answer']
-)->name('play.answer');
+    // Halaman pengerjaan kuis
+    Route::get(
+        '/play/{category:slug}/quiz/{attempt}',
+        [QuizController::class, 'show']
+    )->name('play.quiz');
+
+    // Mengirim jawaban
+    Route::post(
+        '/play/{category:slug}/quiz/{attempt}/answer',
+        [QuizController::class, 'answer']
+    )->name('play.answer');
+
+});
+
 
 
 // ==============================
 // DASHBOARD ADMIN
 // ==============================
 
-Route::middleware('auth')->get('/admin/dashboard', function () {
-
-    // Memastikan hanya Admin yang bisa masuk
-    if (auth()->user()->role !== 'admin') {
-        abort(403, 'Kamu tidak memiliki akses ke halaman ini.');
-    }
+Route::middleware(['auth', 'admin'])->get('/admin/dashboard', function () {
 
     return view('admin.dashboard', [
         'totalPlayer' => User::where('role', 'player')->count(),

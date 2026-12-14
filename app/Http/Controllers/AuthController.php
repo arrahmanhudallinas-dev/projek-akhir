@@ -19,6 +19,7 @@ class AuthController extends Controller
     }
 
     
+    
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -38,19 +39,10 @@ class AuthController extends Controller
         // Memperbarui session setelah login
         $request->session()->regenerate();
 
-        // Mengambil data pengguna yang berhasil login
-        $user = Auth::user();
-
-        // Jika akun Admin
-        if ($user->role === 'admin') {
-            return redirect()->route('admin.dashboard');
-        }
-
-        // Jika akun Player
-        return redirect()->intended(route('play.index'));
+        // Kembali ke halaman utama
+        return redirect()->route('home')
+            ->with('success', 'Berhasil masuk ke CekDulu!');
     }
-
-
 
     // ==============================
     // DAFTAR
@@ -88,7 +80,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->route('play.index')
+        return redirect()->route('home')
             ->with('success', 'Akun berhasil dibuat!');
     }
 
@@ -141,6 +133,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        return redirect()->route('home');
     }
 }
