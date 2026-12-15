@@ -521,6 +521,11 @@
                 transform: scale(1.04);
             }
         }
+        .cd-user-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #17251e;
+        }
 
     </style>
 </head>
@@ -550,9 +555,48 @@
         </nav>
 
         <div class="cd-nav-buttons">
-            <a href="{{ route('register') }}" class="cd-btn-register">Daftar</a>
-            <a href="{{ route('login') }}" class="cd-btn-login">Masuk</a>
-        </div>
+
+        @auth
+
+            <span class="cd-user-name">
+                Halo, {{ Auth::user()->name }}
+            </span>
+
+            @if (Auth::user()->role === 'admin')
+
+                <a href="{{ route('admin.dashboard') }}" class="cd-btn-login">
+                    Dashboard
+                </a>
+
+            @elseif (Auth::user()->role === 'player')
+
+                <a href="{{ route('play.index') }}" class="cd-btn-login">
+                    Play
+                </a>
+
+            @endif
+
+            <form action="{{ route('logout') }}" method="POST"
+                style="display: inline;">
+                @csrf
+                <button type="submit" class="cd-btn-register">
+                    Keluar
+                </button>
+            </form>
+
+        @else
+
+            <a href="{{ route('register') }}" class="cd-btn-register">
+                Daftar
+            </a>
+
+            <a href="{{ route('login') }}" class="cd-btn-login">
+                Masuk
+            </a>
+
+        @endauth
+
+    </div>
 
     </header>
 

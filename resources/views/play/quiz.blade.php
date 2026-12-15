@@ -297,6 +297,61 @@
             line-height: 1.5;
             text-align: center;
         }
+                /* ==========================================
+        PEMUTAR VIDEO KHUSUS KATEGORI VIDEO
+        ========================================== */
+
+        /* PEMUTAR VIDEO */
+        .video-question-display {
+            width: 100%;
+            max-width: 480px;
+            margin: 20px auto 24px;
+            overflow: hidden;
+            border-radius: 14px;
+            background: transparent;
+        }
+
+        .video-question-player {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 65vh;
+            margin: 0 auto;
+            object-fit: contain;
+            background: #17251e;
+        }
+
+        .video-answer-heading {
+            margin: 20px 0 13px;
+            color: #17251e;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .video-answer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .video-answer-option .option-content {
+            display: flex;
+            min-height: 100px;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .video-answer-option .option-heading {
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 0;
+            font-size: 19px;
+        }
+
+        .video-answer-option .option-check {
+            width: 100%;
+        }
 
         /* ==========================================
            6. PEMUTAR AUDIO KHUSUS KATEGORI SUARA
@@ -483,6 +538,9 @@
         ========================================== */
 
         @media (max-width: 560px) {
+            .video-question-display {
+                max-width: 100%;
+            }
 
             .quiz-page {
                 padding: 18px 12px 35px;
@@ -592,7 +650,23 @@
             .feedback-card p {
                 font-size: 14px;
             }
-        }
+            }
+            .video-question-player {
+                max-height: 65vh;
+            }
+
+            .video-answer-grid {
+                gap: 10px;
+            }
+
+            .video-answer-option .option-content {
+                min-height: 85px;
+                padding: 12px 6px;
+            }
+
+            .video-answer-option .option-heading {
+                font-size: 16px;
+            }
 
         /* HP SANGAT KECIL */
         @media (max-width: 350px) {
@@ -864,11 +938,97 @@
                             </div>
 
 
+                    @elseif ($category->slug === 'video')
+
+                        <!-- ==================================
+                            PEMUTAR VIDEO KHUSUS KATEGORI VIDEO
+                        =================================== -->
+
+                        @php
+                            $questionVideo = $currentQuestion->assets
+                                ->firstWhere('asset_type', 'video');
+                        @endphp
+
+                        <div class="video-question-display">
+
+                            @if ($questionVideo)
+
+                                <video
+                                    class="video-question-player"
+                                    controls
+                                    playsinline
+                                    preload="metadata"
+                                >
+                                    <source
+                                        src="{{ asset($questionVideo->asset_url) }}"
+                                        type="{{ $questionVideo->mime_type ?? 'video/mp4' }}"
+                                    >
+
+                                    Browser kamu tidak mendukung pemutar video.
+                                </video>
+
+                            @else
+
+                                <div class="media-empty" style="background: #edf5f0;">
+                                    Video belum tersedia.
+                                </div>
+
+                            @endif
+
+                        </div>
+
+                        @if ($questionVideo && $questionVideo->caption)
+                            <p class="media-caption">
+                                {{ $questionVideo->caption }}
+                            </p>
+                        @endif
+
+                        <h3 class="video-answer-heading">
+                            Menurut kamu, video tersebut termasuk apa?
+                        </h3>
+
+                        <!-- PILIHAN AI DAN ASLI -->
+
+                        <div class="video-answer-grid">
+
+                            @foreach ($currentQuestion->options as $option)
+
+                                <label class="media-option video-answer-option">
+
+                                    <input
+                                        type="radio"
+                                        name="selected_option_id"
+                                        value="{{ $option->id }}"
+                                        required
+                                    >
+
+                                    <div class="option-content">
+
+                                        <div class="option-heading">
+
+                                            <span>
+                                                {{ $option->option_text }}
+                                            </span>
+
+                                            <span class="option-check">
+                                                ✓ Dipilih
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </label>
+
+                            @endforeach
+
+                        </div>
+
                         @else
 
                             <!-- ==================================
-                                 PILIHAN GAMBAR DAN VIDEO
-                                 TETAP MENGGUNAKAN SISTEM LAMA
+                                KATEGORI GAMBAR
+                                TAMPILAN LAMA TETAP DIPERTAHANKAN
                             =================================== -->
 
                             <div class="media-options">
@@ -898,7 +1058,6 @@
 
                                             </div>
 
-
                                             <div class="media-display">
 
                                                 @forelse ($option->assets as $asset)
@@ -917,23 +1076,19 @@
                                                             playsinline
                                                             preload="metadata"
                                                         >
-
                                                             <source
                                                                 src="{{ asset($asset->asset_url) }}"
                                                                 type="{{ $asset->mime_type ?? 'video/mp4' }}"
                                                             >
-
                                                         </video>
 
                                                     @elseif ($asset->asset_type === 'audio')
 
                                                         <audio controls preload="metadata">
-
                                                             <source
                                                                 src="{{ asset($asset->asset_url) }}"
                                                                 type="{{ $asset->mime_type ?? 'audio/mpeg' }}"
                                                             >
-
                                                         </audio>
 
                                                     @endif
@@ -948,13 +1103,10 @@
 
                                             </div>
 
-
                                             @if ($option->option_text)
-
                                                 <p class="media-caption">
                                                     {{ $option->option_text }}
                                                 </p>
-
                                             @endif
 
                                         </div>
