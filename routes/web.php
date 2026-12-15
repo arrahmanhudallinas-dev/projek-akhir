@@ -6,6 +6,8 @@ use App\Http\Controllers\PlayController;
 use App\Http\Controllers\QuizController;
 use App\Http\Controllers\Admin\LearningAnalyticsController;
 use App\Models\User;
+use App\Http\Controllers\ContactMessageController;
+use App\Http\Controllers\Admin\ContactMessageController as AdminContactMessageController;
 
 // ==============================
 // HALAMAN UTAMA PAY
@@ -92,6 +94,11 @@ Route::middleware(['auth', 'player'])->group(function () {
     // Menampilkan hasil akhir kuis
     Route::get('/play/{category:slug}/result/{attempt}', [QuizController::class, 'result'])
     ->name('play.result');
+    Route::get(
+        '/play/{category:slug}/result/{attempt}/pdf',
+        [QuizController::class, 'downloadResultPdf']
+    )->whereNumber('attempt')
+    ->name('play.result.pdf');
 
     // Mengirim jawaban
     Route::post(
@@ -120,6 +127,10 @@ Route::middleware(['auth', 'admin'])->get(
     '/admin/analytics',
     [LearningAnalyticsController::class, 'index']
 )->name('admin.analytics');
+Route::middleware(['auth', 'admin'])->get(
+    '/admin/analytics/pdf',
+    [LearningAnalyticsController::class, 'exportPdf']
+)->name('admin.analytics.pdf');
 
 // Menampilkan riwayat bermain pemain
 Route::middleware(['auth', 'admin'])->get(
@@ -131,3 +142,19 @@ Route::middleware(['auth', 'admin'])->get(
     '/admin/analytics/attempts/{attempt}',
     [LearningAnalyticsController::class, 'attempt']
 )->whereNumber('attempt')->name('admin.analytics.attempts.show');
+
+
+Route::post('/kontak', [ContactMessageController::class, 'store'])
+    ->name('contact.store');
+
+
+Route::get(
+    '/admin/contact-messages',
+    [AdminContactMessageController::class, 'index']
+)->middleware(['auth', 'admin'])
+ ->name('admin.contact-messages.index');
+ Route::patch(
+    '/admin/contact-messages/{message}/read',
+    [AdminContactMessageController::class, 'markAsRead']
+)->middleware(['auth', 'admin'])
+ ->name('admin.contact-messages.read');

@@ -63,6 +63,7 @@
 
         .welcome p {
             color: #666;
+            line-height: 1.6;
         }
 
         .stats {
@@ -100,16 +101,18 @@
 
         .section h2 {
             margin-bottom: 12px;
+            font-size: 21px;
         }
 
         .section p {
             color: #666;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
         .menu-link {
             display: inline-block;
             margin-top: 18px;
+            margin-right: 8px;
             padding: 12px 18px;
             color: #111;
             background: #83efbd;
@@ -125,6 +128,14 @@
             transform: translateY(-2px);
         }
 
+        .menu-link.secondary {
+            background: white;
+        }
+
+        .menu-link.secondary:hover {
+            background: #e9fbf1;
+        }
+
         .menu-link.disabled {
             background: #e5e9e6;
             color: #7b817d;
@@ -133,7 +144,23 @@
             pointer-events: none;
         }
 
+        .footer {
+            margin-top: 45px;
+            padding: 20px;
+            color: #77827b;
+            text-align: center;
+            font-size: 13px;
+        }
+
         @media(max-width: 600px) {
+            .navbar {
+                padding: 16px 5%;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
             .stats {
                 grid-template-columns: 1fr;
             }
@@ -145,12 +172,19 @@
             .section {
                 padding: 22px 18px;
             }
+
+            .menu-link {
+                display: block;
+                text-align: center;
+                margin-right: 0;
+            }
         }
     </style>
 </head>
 
 <body>
 
+    <!-- NAVBAR -->
     <header class="navbar">
 
         <div class="logo">
@@ -168,6 +202,7 @@
 
     <main class="container">
 
+        <!-- SAMBUTAN ADMIN -->
         <div class="welcome">
             <h1>Dashboard Admin</h1>
 
@@ -177,6 +212,7 @@
             </p>
         </div>
 
+        <!-- STATISTIK PENGGUNA -->
         <div class="stats">
 
             <div class="stat-card">
@@ -197,6 +233,7 @@
 
         </div>
 
+        <!-- ANALISIS PEMBELAJARAN -->
         <div class="section">
 
             <h2>Analisis Pembelajaran</h2>
@@ -207,17 +244,66 @@
             </p>
 
             @if (\Illuminate\Support\Facades\Route::has('admin.analytics'))
+
                 <a href="{{ route('admin.analytics') }}" class="menu-link">
                     Lihat Analisis Pembelajaran &rarr;
                 </a>
+
             @else
-                <span class="menu-link disabled" aria-disabled="true">
+
+                <span class="menu-link disabled">
                     Analisis sedang disiapkan
                 </span>
+
+            @endif
+
+            @if (\Illuminate\Support\Facades\Route::has('admin.analytics.pdf'))
+
+                <a href="{{ route('admin.analytics.pdf') }}"
+                   class="menu-link secondary">
+                    Unduh Laporan PDF &darr;
+                </a>
+
+            @else
+
+                <span class="menu-link disabled">
+                    Laporan PDF belum tersedia
+                </span>
+
             @endif
 
         </div>
 
+        <!-- PESAN MASUK -->
+        <div class="section">
+
+            <h2>Pesan Masuk</h2>
+
+            <p>
+                Lihat pertanyaan, kritik, saran, dan pesan yang dikirim
+                pengunjung melalui formulir Kontak CekDulu.
+                Admin dapat memeriksa pesan yang telah tersimpan
+                di dalam database.
+            </p>
+
+            @if (\Illuminate\Support\Facades\Route::has('admin.contact-messages.index'))
+
+                <a href="{{ route('admin.contact-messages.index') }}"
+                   class="menu-link">
+                    Lihat Pesan Masuk &rarr;
+                </a>
+
+            @else
+
+                <span class="menu-link disabled">
+                    Pesan Masuk belum tersedia
+                </span>
+
+            @endif
+
+        </div>
+
+        <!-- PENGELOLAAN PENGGUNA -->
         <div class="section">
 
             <h2>Pengelolaan Pengguna</h2>
@@ -228,6 +314,10 @@
                 akan ditambahkan pada pengembangan berikutnya.
             </p>
 
+        </div>
+
+        <div class="footer">
+            &copy; 2026 CekDulu. All Rights Reserved.
         </div>
 
     </main>

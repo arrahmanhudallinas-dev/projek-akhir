@@ -10,6 +10,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class QuizController extends Controller
 {
@@ -183,7 +184,56 @@ class QuizController extends Controller
         ));
     }
 
-    // Memeriksa dan menyimpan jawaban pemain
+    
+    // Mengunduh hasil kuis pemain dalam format PDF
+    public function downloadResultPdf(
+        MediaCategory $category,
+        QuizAttempt $attempt
+    ) {
+        // Memastikan kategori dan percobaan sesuai
+        abort_unless(
+            $category->is_active &&
+            $attempt->chapter->media_category_id == $category->id &&
+            $attempt->status === 'completed',
+            404
+        );
+
+        // Memastikan pemain hanya mengunduh hasil miliknya
+        abort_unless(
+            (int) $attempt->user_id === (int) Auth::id(),
+            404
+        );
+
+        // Mengambil data jawaban beserta pertanyaan dan pilihan
+        $answers = $attempt->quizAnswers()
+            ->with(['question.options'])
+            ->orderBy('id')
+            ->get();
+
+        $totalQuestions = (int) $attempt->total_questions;
+        $correctAnswers = (int) $attempt->correct_answers;
+        $wrongAnswers = (int) $attempt->wrong_answers;
+        $score = (int) ($attempt->score ?? 0);
+
+        $userName = Auth::user()->name;
+
+        // Membuat PDF dari tampilan laporan pemain
+        $pdf = Pdf::loadView('play.result-pdf', compact(
+            'category',
+            'attempt',
+            'answers',
+            'totalQuestions',
+            'correctAnswers',
+            'wrongAnswers',
+            'score',
+            'userName'
+        ))->setPaper('a4', 'portrait');
+
+        return $pdf->download(
+            'hasil-kuis-cekdulu-' . $attempt->id . '.pdf'
+        );
+    }
+
     
     // Memeriksa dan menyimpan jawaban pemain
     public function answer(

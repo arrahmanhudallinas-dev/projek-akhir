@@ -503,6 +503,15 @@
         .action-button.secondary {
             background: #ffffff;
         }
+        .action-button.pdf-download {
+            grid-column: 1 / -1;
+            background: #e5f8ed;
+            color: #246b48;
+        }
+
+        .action-button.pdf-download:hover {
+            background: #83efbf;
+        }
 
         .action-button:hover {
             background: #83efbf;
@@ -1086,6 +1095,7 @@
              TOMBOL NAVIGASI HASIL KUIS
         ======================================= -->
 
+                
         <div class="result-actions">
 
             <a
@@ -1107,7 +1117,18 @@
                 Kembali ke Tingkatan
             </a>
 
+            <a
+                href="{{ route('play.result.pdf', [
+                    'category' => $category->slug,
+                    'attempt' => $attempt->id
+                ]) }}"
+                class="action-button pdf-download"
+            >
+                Unduh Hasil PDF
+            </a>
+
         </div>
+
 
         <!-- FOOTER -->
         <footer class="result-footer">

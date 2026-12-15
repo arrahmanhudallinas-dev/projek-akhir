@@ -34,7 +34,7 @@ class QuestionSeeder extends Seeder
                             'key' => 'A',
                             'text' => 'Gambar pertama',
                             'correct' => true,
-                            'asset' => 'media/quiz/gambar/hewan/hewan_asli.jpg',
+                            'asset' => 'media/quiz/gambar/hewan/optimized/hewan_asli.webp',
                             'alt' => 'Foto hewan asli',
                         ],
                         [
@@ -328,7 +328,7 @@ class QuestionSeeder extends Seeder
                         [
                             'question_id' => $question->id,
                             'asset_url' => $optionData['asset'],
-                            'mime_type' => 'image/jpeg',
+                            'mime_type' => 'image/webp',
                             'alt_text' => $optionData['alt'],
                             'sort_order' => 1,
                         ]

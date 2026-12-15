@@ -1372,41 +1372,53 @@
                         >
 
                     </div>
-
+  
                     <!-- FORM KONTAK -->
                     <form
                         class="contact-form"
-                        action="mailto:CekDulu@gmail.com"
+                        action="{{ route('contact.store') }}"
                         method="POST"
-                        enctype="text/plain"
                     >
+                        @csrf
+                        @if (session('contact_success'))
+                            <div style="
+                                margin-bottom: 16px;
+                                padding: 12px 16px;
+                                border-radius: 8px;
+                                background: #d1fae5;
+                                color: #065f46;
+                                font-weight: 600;
+                            ">
+                                {{ session('contact_success') }}
+                            </div>
+                        @endif
 
                         <input
                             type="text"
-                            name="Nama"
+                            name="name"
                             placeholder="Nama Kamu"
+                            value="{{ old('name') }}"
                             required
                         >
 
                         <input
                             type="email"
-                            name="Email"
+                            name="email"
                             placeholder="Email"
+                            value="{{ old('email') }}"
                             required
                         >
 
                         <div class="contact-message">
-
                             <textarea
-                                name="Pesan"
+                                name="message"
                                 placeholder="Ketik pesan kamu"
                                 required
-                            ></textarea>
+                            >{{ old('message') }}</textarea>
 
                             <button type="submit">
                                 Kirim Pesan
                             </button>
-
                         </div>
 
                     </form>
@@ -1468,7 +1480,7 @@
                 </a>
 
             </div>
-
+            
 
             <!-- KONTAK FOOTER -->
             <div class="footer-contact">

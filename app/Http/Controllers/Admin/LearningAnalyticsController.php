@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\DB;
 use App\Models\User;
 use App\Models\QuizAttempt;
 use Illuminate\View\View;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class LearningAnalyticsController extends Controller
 {
@@ -47,6 +48,48 @@ class LearningAnalyticsController extends Controller
             'players'
         ));
     }
+
+    // Mengunduh laporan analisis seluruh pemain dalam PDF
+    public function exportPdf()
+    {
+        // Mengambil ringkasan seluruh percobaan yang selesai
+        $summary = DB::table('quiz_attempts')
+            ->where('status', 'completed')
+            ->selectRaw('COUNT(*) as total_attempts')
+            ->selectRaw('COALESCE(AVG(score), 0) as average_score')
+            ->selectRaw('COALESCE(SUM(correct_answers), 0) as total_correct')
+            ->selectRaw('COALESCE(SUM(wrong_answers), 0) as total_wrong')
+            ->first();
+
+        // Mengambil performa setiap pemain
+        $players = DB::table('users as u')
+            ->leftJoin('quiz_attempts as qa', function ($join) {
+                $join->on('qa.user_id', '=', 'u.id')
+                    ->where('qa.status', '=', 'completed');
+            })
+            ->where('u.role', 'player')
+            ->groupBy('u.id', 'u.name', 'u.email')
+            ->select('u.id', 'u.name', 'u.email')
+            ->selectRaw('COUNT(qa.id) as total_attempts')
+            ->selectRaw('COALESCE(ROUND(AVG(qa.score), 1), 0) as average_score')
+            ->selectRaw('COALESCE(SUM(qa.correct_answers), 0) as total_correct')
+            ->selectRaw('COALESCE(SUM(qa.wrong_answers), 0) as total_wrong')
+            ->orderByDesc('average_score')
+            ->get();
+
+        // Membuat dokumen PDF
+        $pdf = Pdf::loadView('admin.analytics-pdf', [
+            'summary' => $summary,
+            'players' => $players,
+        ])->setPaper('a4', 'landscape');
+
+        // Mengunduh file PDF
+        return $pdf->download(
+            'laporan-analisis-cekdulu-' . now()->format('Y-m-d') . '.pdf'
+        );
+    }
+
+
     // Menampilkan riwayat seluruh percobaan seorang pemain
     public function player(User $user): View
     {
@@ -93,7 +136,7 @@ class LearningAnalyticsController extends Controller
         // Menampilkan detail jawaban dalam satu percobaan kuis
     public function attempt(QuizAttempt $attempt): View
     {
-        // Hanya menampilkan percobaan yang sudah selesai
+        // Hanya menampilAkan percobaan yang sudah selesai
         abort_unless($attempt->status === 'completed', 404);
 
         // Mengambil chapter, kategori, soal, dan pilihan jawaban

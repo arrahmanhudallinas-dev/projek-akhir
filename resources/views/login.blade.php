@@ -100,18 +100,9 @@
                     </button>
 
 
-                    <div class="login-divider">
-                        <span></span>
-                        <p>atau</p>
-                        <span></span>
-                    </div>
+                
 
-
-                    <button type="button" class="google-button" disabled>
-                        <span class="google-icon">G</span>
-                        Masuk dengan Google
-                    </button>
-
+                 
 
                     <p class="register-text">
                         Belum punya akun?

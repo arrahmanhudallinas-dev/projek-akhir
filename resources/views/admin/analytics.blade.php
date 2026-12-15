@@ -218,6 +218,25 @@
             line-height: 1.6;
         }
 
+                .pdf-download-button {
+            display: inline-block;
+            margin: 15px 0 20px;
+            padding: 12px 18px;
+            border: 2px solid #17251e;
+            border-radius: 11px;
+            background: #69cfa1;
+            color: #17251e;
+            font-size: 13px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        .pdf-download-button:hover {
+            background: #48b985;
+            transform: translateY(-2px);
+        }
+
         @media (max-width: 900px) {
             .stats-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -315,6 +334,10 @@
 <main class="container">
     <section class="page-heading">
         <h1>Analisis Pembelajaran</h1>
+        <a href="{{ route('admin.analytics.pdf') }}"
+            class="pdf-download-button">
+            Unduh Laporan PDF
+        </a>
         <p>Pantau hasil pengerjaan kuis dan perkembangan belajar seluruh pemain CekDulu.</p>
     </section>
 
