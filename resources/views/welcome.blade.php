@@ -571,7 +571,7 @@
             @elseif (Auth::user()->role === 'player')
 
                 <a href="{{ route('play.index') }}" class="cd-btn-login">
-                    Play
+                    Bermain
                 </a>
 
             @endif
