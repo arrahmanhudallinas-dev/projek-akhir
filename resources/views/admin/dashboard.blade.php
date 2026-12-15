@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -110,7 +109,7 @@
 
         .menu-link {
             display: inline-block;
-            margin-top: 15px;
+            margin-top: 18px;
             padding: 12px 18px;
             color: #111;
             background: #83efbd;
@@ -118,6 +117,20 @@
             border-radius: 10px;
             text-decoration: none;
             font-weight: bold;
+            transition: .2s ease;
+        }
+
+        .menu-link:hover {
+            background: #69cfa1;
+            transform: translateY(-2px);
+        }
+
+        .menu-link.disabled {
+            background: #e5e9e6;
+            color: #7b817d;
+            border-color: #aeb8b1;
+            cursor: not-allowed;
+            pointer-events: none;
         }
 
         @media(max-width: 600px) {
@@ -127,6 +140,10 @@
 
             .welcome h1 {
                 font-size: 24px;
+            }
+
+            .section {
+                padding: 22px 18px;
             }
         }
     </style>
@@ -149,7 +166,6 @@
 
     </header>
 
-
     <main class="container">
 
         <div class="welcome">
@@ -160,7 +176,6 @@
                 Kelola dan pantau pembelajaran CekDulu di sini.
             </p>
         </div>
-
 
         <div class="stats">
 
@@ -182,19 +197,26 @@
 
         </div>
 
-
         <div class="section">
 
             <h2>Analisis Pembelajaran</h2>
 
             <p>
-                Fitur analisis pembelajaran akan digunakan untuk
-                memantau nilai, akurasi, jawaban benar dan salah,
-                serta perkembangan chapter seluruh pengguna.
+                Pantau nilai, akurasi, jawaban benar dan salah,
+                riwayat pengerjaan, serta perkembangan chapter seluruh pemain.
             </p>
 
-        </div>
+            @if (\Illuminate\Support\Facades\Route::has('admin.analytics'))
+                <a href="{{ route('admin.analytics') }}" class="menu-link">
+                    Lihat Analisis Pembelajaran &rarr;
+                </a>
+            @else
+                <span class="menu-link disabled" aria-disabled="true">
+                    Analisis sedang disiapkan
+                </span>
+            @endif
 
+        </div>
 
         <div class="section">
 

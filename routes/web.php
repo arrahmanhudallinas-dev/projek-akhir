@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PlayController;
 use App\Http\Controllers\QuizController;
+use App\Http\Controllers\Admin\LearningAnalyticsController;
 use App\Models\User;
 
 // ==============================
@@ -114,3 +115,19 @@ Route::middleware(['auth', 'admin'])->get('/admin/dashboard', function () {
     ]);
 
 })->name('admin.dashboard');
+// Halaman analisis pembelajaran
+Route::middleware(['auth', 'admin'])->get(
+    '/admin/analytics',
+    [LearningAnalyticsController::class, 'index']
+)->name('admin.analytics');
+
+// Menampilkan riwayat bermain pemain
+Route::middleware(['auth', 'admin'])->get(
+    '/admin/analytics/players/{user}',
+    [LearningAnalyticsController::class, 'player']
+)->whereNumber('user')->name('admin.analytics.players.show');
+// Menampilkan detail pengerjaan kuis
+Route::middleware(['auth', 'admin'])->get(
+    '/admin/analytics/attempts/{attempt}',
+    [LearningAnalyticsController::class, 'attempt']
+)->whereNumber('attempt')->name('admin.analytics.attempts.show');
