@@ -1559,3 +1559,27 @@ body.cekdulu-home .cd-footer {
     .contact-message textarea { flex-basis: 100%; }
     .contact-message button { margin-left: auto; }
 }
+
+
+/* Memperpanjang garis pemisah footer tanpa menggeser tulisan */
+.footer-bottom {
+    position: relative;
+    border-top: none !important;
+}
+
+.footer-bottom::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% + 14vw);
+    max-width: calc(100vw - 40px);
+    border-top: 1px solid rgba(17, 17, 17, 0.28);
+}
+
+@media (max-width: 600px) {
+    .footer-bottom::before {
+        width: 100%;
+    }
+}

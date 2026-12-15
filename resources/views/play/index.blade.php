@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Pilih Kuis - CekDulu</title>
+    <title>Pilih Kategori Kuis - CekDulu</title>
 
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
@@ -17,257 +17,373 @@
         body {
             margin: 0;
             font-family: 'Poppins', sans-serif;
+            color: #17251e;
         }
 
-        /* =====================================
-           [UBAHAN DEMO 1] BACKGROUND HALAMAN
-           Menggunakan gambar latar-hijau.jpg
-           dari folder public/images.
-        ===================================== */
+        /* ==========================================
+           1. BACKGROUND HALAMAN
+        ========================================== */
+
         .play-page {
+            position: relative;
+            isolation: isolate;
+
             min-height: 100vh;
-            padding: 35px 25px 60px;
+            padding: 28px 25px 60px;
 
             background-color: #83efbf;
-            background-image: url("{{ asset('images/latar-hijau.jpg') }}");
+            background-image: url('{{ asset('images/latar-hijau.jpg') }}');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
+            background-attachment: fixed;
         }
+
+        /* ==========================================
+           2. KONTEN UTAMA
+        ========================================== */
 
         .play-container {
+            position: relative;
+            z-index: 2;
+
             width: 100%;
             max-width: 950px;
-            margin: auto;
+            margin: 0 auto;
         }
 
-        /* =====================================
-           [UBAHAN DEMO 2] TOMBOL KEMBALI
-           Warna awal putih.
-           Hover menjadi hijau pastel.
-           Active menjadi hijau pastel lebih gelap.
-        ===================================== */
+        /* ==========================================
+           3. TOMBOL KEMBALI
+        ========================================== */
+
         .back-button {
-            display: inline-block;
-            padding: 10px 30px;
-            border: 2px solid #111;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 10px 23px;
+
+            background: #ffffff;
+            border: 2px solid #17251e;
             border-radius: 12px;
 
-            background-color: #ffffff;
-            color: #111;
-
+            color: #17251e;
             text-decoration: none;
-            font-weight: 700;
-            font-size: 14px;
+            font-size: 13px;
+            font-weight: 800;
 
-            transition: 0.2s ease;
+            box-shadow: 3px 3px 0 #17251e;
+            transition: .2s ease;
         }
 
-        /* Efek ketika mouse diarahkan ke tombol */
         .back-button:hover {
-            background-color: #eafff3;
+            background: #83efbf;
             transform: translateY(-2px);
         }
 
-        /* Efek ketika tombol ditekan */
         .back-button:active {
-            background-color: #b9efd3;
-            transform: scale(0.96);
+            background: #69cfa1;
+            transform: translateY(1px);
+            box-shadow: none;
         }
 
-        /* Efek fokus keyboard */
         .back-button:focus-visible {
             outline: 3px solid #347b58;
             outline-offset: 3px;
         }
 
-        /* =====================================
-           JUDUL HALAMAN
-        ===================================== */
+        /* ==========================================
+           4. JUDUL HALAMAN
+        ========================================== */
+
         .play-heading {
-            margin: 42px 0 38px;
+            margin: 35px 0 30px;
             text-align: center;
         }
 
         .play-heading h1 {
             margin: 0;
-            color: #111;
-            font-size: 28px;
-            font-weight: 800;
+
+            color: #17251e;
+            font-size: 29px;
+            font-weight: 900;
         }
 
         .play-heading p {
-            margin-top: 9px;
+            max-width: 650px;
+            margin: 10px auto 0;
+
             color: #263d32;
             font-size: 14px;
+            line-height: 1.7;
         }
 
-        /* =====================================
-           KARTU KATEGORI
-        ===================================== */
+        /* ==========================================
+           5. KARTU KATEGORI
+        ========================================== */
+
         .play-grid {
             display: grid;
+
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 35px;
+            gap: 28px;
         }
 
         .play-card {
             display: flex;
             flex-direction: column;
 
+            min-width: 0;
             min-height: 245px;
             padding: 18px 13px 13px;
 
-            border: 2px solid #111;
+            border: 2px solid #17251e;
             border-radius: 14px;
 
-            background: white;
-            box-shadow: 5px 5px 0 #111;
+            background: #ffffff;
+            box-shadow: 5px 5px 0 #17251e;
 
-            color: #111;
+            color: #17251e;
             text-align: center;
             text-decoration: none;
 
-            transition: 0.2s ease;
+            transition: .2s ease;
         }
 
         .play-card:hover {
             transform: translateY(-5px);
-            box-shadow: 7px 8px 0 #111;
+            box-shadow: 7px 8px 0 #17251e;
+            border-color: #287b51;
         }
 
-        /* =====================================
-           [UBAHAN DEMO 3] POSISI IKON KATEGORI
-           Flexbox mengatur ikon dan tulisan
-           agar sejajar secara horizontal.
-        ===================================== */
+        /* ==========================================
+           6. IKON DAN NAMA KATEGORI
+        ========================================== */
+
         .play-card h2 {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 9px;
 
             margin: 0 0 10px;
+
             font-size: 21px;
-            font-weight: 800;
+            font-weight: 900;
         }
 
-        /* =====================================
-           [UBAHAN DEMO 4] UKURAN IKON
-           Width dan height membatasi ukuran
-           gambar menjadi 28 x 28 piksel.
-           Object-fit menjaga proporsi gambar.
-        ===================================== */
-        .play-card h2 .category-icon {
-            display: inline-block !important;
+        .category-icon {
+            display: block;
 
-            width: 28px !important;
-            height: 28px !important;
-
-            min-width: 28px;
-            max-width: 28px !important;
-
-            min-height: 28px;
-            max-height: 28px !important;
+            width: 30px;
+            height: 30px;
 
             object-fit: contain;
-            vertical-align: middle;
             flex-shrink: 0;
-
-            margin: 0;
-            padding: 0;
-            border: none;
-            box-shadow: none;
         }
 
-        /* Deskripsi kategori */
+        /* ==========================================
+           7. DESKRIPSI KATEGORI
+        ========================================== */
+
         .play-card .description {
-            min-height: 45px;
+            min-height: 48px;
             margin: 0;
 
+            color: #405348;
             font-size: 13px;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
-        /* Jumlah chapter */
+        /* Jumlah materi tersedia */
         .play-card .chapter-count {
             margin-top: auto;
             padding-top: 14px;
 
-            color: #347b58;
+            color: #28734c;
             font-size: 12px;
-            font-weight: 700;
+            font-weight: 800;
         }
 
-        /* Tombol mulai bermain */
+        /* ==========================================
+           8. TOMBOL MULAI BELAJAR
+        ========================================== */
+
         .play-button {
             display: block;
+
             margin-top: 13px;
             padding: 11px 8px;
 
+            border: 1.5px solid #69cfa1;
             border-radius: 10px;
-            background: #69cfa1;
 
-            color: white;
+            background: #69cfa1;
+            color: #ffffff;
+
             font-size: 13px;
             font-weight: 800;
+
+            transition: .2s ease;
         }
 
         .play-card:hover .play-button {
             background: #48b985;
+            border-color: #48b985;
         }
 
-        /* Pesan jika kategori kosong */
+        /* ==========================================
+           9. KARAKTER NGOPI
+           Menempel di tengah bawah layar browser
+        ========================================== */
+
+        .play-decoration {
+            position: fixed !important;
+
+            left: 50% !important;
+            bottom: -12px !important;
+
+            z-index: 1;
+
+            display: flex;
+
+            width: 310px;
+            height: 300px;
+
+            align-items: flex-end;
+            justify-content: center;
+
+            transform: translateX(-50%);
+            overflow: visible;
+
+            pointer-events: none;
+        }
+
+        .play-decoration img {
+            display: block;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+            object-position: center bottom;
+
+            transform: translateY(12px);
+            transform-origin: center bottom;
+        }
+
+        /* ==========================================
+           10. PESAN JIKA KATEGORI KOSONG
+        ========================================== */
+
         .empty-message {
             grid-column: 1 / -1;
+
             padding: 25px;
 
-            border: 2px solid #111;
+            border: 2px solid #17251e;
             border-radius: 14px;
 
-            background: white;
+            background: #ffffff;
             text-align: center;
         }
 
-        /* =====================================
-           RESPONSIVE TABLET
-           Berlaku pada layar maksimal 750px.
-        ===================================== */
+        /* ==========================================
+           11. RESPONSIVE TABLET
+        ========================================== */
+
         @media (max-width: 750px) {
+
             .play-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 22px;
+                gap: 20px;
+            }
+
+            .play-decoration {
+                width: 220px;
+                height: 220px;
+                bottom: -10px !important;
+            }
+
+            .play-decoration img {
+                transform: translateY(10px);
             }
         }
 
-        /* =====================================
-           RESPONSIVE HP
-           Berlaku pada layar maksimal 520px.
-        ===================================== */
+        /* ==========================================
+           12. RESPONSIVE HP
+        ========================================== */
+
         @media (max-width: 520px) {
+
             .play-page {
-                padding: 25px 18px 40px;
-                background-position: center;
+                padding: 22px 16px 40px;
+                background-attachment: scroll;
             }
 
             .play-heading {
-                margin: 38px 0 27px;
+                margin: 30px 0 24px;
             }
 
             .play-heading h1 {
                 font-size: 24px;
             }
 
+            .play-heading p {
+                font-size: 13px;
+            }
+
             .play-grid {
                 grid-template-columns: 1fr;
-                gap: 20px;
+                gap: 18px;
 
                 max-width: 340px;
-                margin: auto;
+                margin: 0 auto;
             }
 
             .play-card {
-                min-height: 220px;
+                min-height: 215px;
+                padding: 17px 13px 12px;
+            }
+
+            .play-card h2 {
+                font-size: 19px;
+            }
+
+            .play-card .description {
+                font-size: 13px;
+            }
+
+            .play-decoration {
+                width: 170px;
+                height: 175px;
+                bottom: -8px !important;
+            }
+
+            .play-decoration img {
+                transform: translateY(8px);
+            }
+        }
+
+        /* ==========================================
+           13. HP SANGAT KECIL
+        ========================================== */
+
+        @media (max-width: 350px) {
+
+            .play-decoration {
+                width: 145px;
+                height: 150px;
+                bottom: -6px !important;
+            }
+
+            .play-heading h1 {
+                font-size: 22px;
+            }
+
+            .back-button {
+                padding: 9px 16px;
+                font-size: 12px;
             }
         }
 
@@ -280,57 +396,54 @@
 
     <main class="play-container">
 
-        <!-- Tombol kembali ke halaman utama -->
+        <!-- TOMBOL KEMBALI -->
         <a href="{{ route('home') }}" class="back-button">
             &lt; Kembali
         </a>
 
-        <!-- Judul halaman -->
+        <!-- JUDUL HALAMAN -->
         <header class="play-heading">
+
             <h1>Pilih Kategori Kuis</h1>
+
             <p>
-                Yuk, pilih materi yang ingin kamu mainkan!
+                Pilih materi yang ingin kamu pelajari!
+                Yuk, kenali konten AI bersama CekDulu.
             </p>
+
         </header>
 
-        <!-- =====================================
-             MENAMPILKAN KATEGORI DARI DATABASE
-        ====================================== -->
+        <!-- MENAMPILKAN KATEGORI DARI DATABASE -->
         <section class="play-grid">
 
             @forelse ($categories as $category)
 
                 @php
 
-                    /* =====================================
-                       [UBAHAN DEMO 5] PEMETAAN IKON
-                       Array menghubungkan slug kategori
-                       dengan lokasi file gambar.
-                    ===================================== */
-
+                    // Ikon untuk setiap kategori
                     $icons = [
                         'gambar' => 'images/LogoGambar.png',
                         'video'  => 'images/LogoVideo.png',
                         'suara'  => 'images/LogoAudio.png',
                     ];
 
-                    /* Deskripsi setiap kategori */
+                    // Deskripsi setiap kategori
                     $descriptions = [
-                        'gambar' => 'Gambar AI dan gambar asli',
-                        'video'  => 'Video AI dan video asli',
-                        'suara'  => 'Suara AI dan suara asli',
+                        'gambar' => 'Belajar mengenali gambar asli dan gambar buatan AI.',
+                        'video'  => 'Kenali perbedaan video asli dan video buatan AI.',
+                        'suara'  => 'Dengarkan perbedaan suara asli dan suara buatan AI.',
                     ];
 
-                    /* Mengambil ikon berdasarkan slug kategori */
+                    // Mengambil ikon berdasarkan slug kategori
                     $icon = $icons[$category->slug] ?? null;
 
-                    /* Mengambil deskripsi kategori */
+                    // Mengambil deskripsi kategori
                     $description = $descriptions[$category->slug]
                         ?? $category->description;
 
                 @endphp
 
-                <!-- Kartu kategori -->
+                <!-- KARTU KATEGORI -->
                 <a
                     href="{{ route('play.chapters', [
                         'category' => $category->slug
@@ -338,11 +451,7 @@
                     class="play-card"
                 >
 
-                    <!-- =====================================
-                         [UBAHAN DEMO 6] MENAMPILKAN GAMBAR
-                         Asset() digunakan untuk mengambil
-                         alamat gambar dari folder public.
-                    ====================================== -->
+                    <!-- IKON DAN NAMA KATEGORI -->
                     <h2>
 
                         @if ($icon)
@@ -359,26 +468,25 @@
 
                     </h2>
 
-                    <!-- Deskripsi kategori -->
+                    <!-- DESKRIPSI KATEGORI -->
                     <p class="description">
                         {{ $description }}
                     </p>
 
-                    <!-- Jumlah chapter tersedia -->
+                    <!-- JUMLAH MATERI -->
                     <span class="chapter-count">
-                        {{ $category->chapters_count }} Chapter tersedia
+                        {{ $category->chapters_count }} materi tersedia
                     </span>
 
-                    <!-- Tombol mulai bermain -->
+                    <!-- TOMBOL MULAI BELAJAR -->
                     <span class="play-button">
-                        Mulai Bermain
+                        Mulai Belajar
                     </span>
 
                 </a>
 
             @empty
 
-                <!-- Ditampilkan jika kategori belum tersedia -->
                 <div class="empty-message">
                     Belum ada kategori kuis tersedia.
                 </div>
@@ -388,6 +496,16 @@
         </section>
 
     </main>
+
+</div>
+
+<!-- KARAKTER NGOPI MENEMPEL DI BAWAH LAYAR -->
+<div class="play-decoration">
+
+    <img
+        src="{{ asset('images/ngopi.png') }}"
+        alt="Ilustrasi orang sedang menikmati kopi"
+    >
 
 </div>
 
