@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             MediaCategorySeeder::class,
             ChapterSeeder::class,
             QuestionSeeder::class,
+            VideoQuestionSeeder::class,
         ]);
     }
 }

@@ -35,6 +35,7 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 25px;
+            gap: 10px;
         }
 
         .back-button {
@@ -61,6 +62,7 @@
             margin-bottom: 9px;
             font-size: 13px;
             font-weight: 700;
+            gap: 10px;
         }
 
         .progress-track {
@@ -74,6 +76,7 @@
         .progress-fill {
             height: 100%;
             background: #287b51;
+            transition: width .3s ease;
         }
 
         .question-card {
@@ -107,6 +110,10 @@
             line-height: 1.6;
         }
 
+        /* =================================
+           TAMPILAN KATEGORI GAMBAR
+        ================================= */
+
         .media-options {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -114,6 +121,7 @@
         }
 
         .media-option {
+            display: block;
             min-width: 0;
             cursor: pointer;
         }
@@ -145,14 +153,17 @@
         .option-heading {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             margin-bottom: 10px;
             font-size: 13px;
             font-weight: 800;
+            gap: 5px;
         }
 
         .option-check {
             display: none;
             color: #287b51;
+            white-space: nowrap;
         }
 
         .media-option input:checked
@@ -194,6 +205,72 @@
             text-align: center;
         }
 
+        /* =================================
+           TAMPILAN KATEGORI VIDEO
+        ================================= */
+
+        .question-video {
+            width: 100%;
+            margin: 18px 0 22px;
+            overflow: hidden;
+            border-radius: 14px;
+            background: #17251e;
+        }
+
+        .question-video video {
+            display: block;
+            width: 100%;
+            max-height: 420px;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+            background: #17251e;
+        }
+
+        .video-caption {
+            margin-top: 9px;
+            color: #718078;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .video-answer-title {
+            margin: 22px 0 13px;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .video-options {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .video-option .option-content {
+            display: flex;
+            min-height: 95px;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 18px;
+        }
+
+        .video-option .option-heading {
+            margin: 0;
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+            font-size: 16px;
+        }
+
+        .video-option .option-check {
+            width: 100%;
+            font-size: 12px;
+        }
+
+        /* =================================
+           TOMBOL DAN FEEDBACK
+        ================================= */
+
         .submit-button,
         .next-button {
             display: block;
@@ -210,6 +287,13 @@
             text-align: center;
             text-decoration: none;
             cursor: pointer;
+            transition: .2s;
+        }
+
+        .submit-button:hover,
+        .next-button:hover {
+            background: #4fc28d;
+            transform: translateY(-2px);
         }
 
         .feedback-card {
@@ -234,12 +318,21 @@
             color: #b45345;
         }
 
+        /* =================================
+           RESPONSIVE MOBILE
+        ================================= */
+
         @media (max-width: 560px) {
+            .quiz-page {
+                padding: 18px 12px 35px;
+            }
+
             .question-card {
                 padding: 17px 12px;
             }
 
-            .media-options {
+            .media-options,
+            .video-options {
                 gap: 10px;
             }
 
@@ -256,8 +349,25 @@
                 max-height: 210px;
             }
 
+            .question-video video {
+                max-height: 250px;
+            }
+
             .progress-information {
                 font-size: 11px;
+            }
+
+            .video-option .option-content {
+                min-height: 80px;
+                padding: 12px 5px;
+            }
+
+            .video-option .option-heading {
+                font-size: 14px;
+            }
+
+            .feedback-card {
+                padding: 16px;
             }
         }
     </style>
@@ -326,6 +436,7 @@
 
             <div class="progress-information">
                 <span>Chapter: {{ $chapter->name }}</span>
+
                 <strong>
                     Soal {{ $currentNumber }} dari {{ $questions->count() }}
                 </strong>
@@ -348,8 +459,14 @@
                 </h1>
 
                 <p class="question-description">
-                    Perhatikan kedua media berikut dengan teliti.
-                    Pilih salah satu yang menurutmu paling tepat.
+                    @if ($category->slug === 'video')
+                        Tonton video berikut dengan teliti.
+                        Setelah itu, tentukan apakah video tersebut
+                        dibuat oleh AI atau merupakan rekaman asli.
+                    @else
+                        Perhatikan kedua media berikut dengan teliti.
+                        Pilih salah satu yang menurutmu paling tepat.
+                    @endif
                 </p>
 
                 @if (!$currentAnswer)
@@ -363,89 +480,185 @@
                     >
                         @csrf
 
-                        <input type="hidden"
-                               name="question_id"
-                               value="{{ $currentQuestion->id }}">
+                        <input
+                            type="hidden"
+                            name="question_id"
+                            value="{{ $currentQuestion->id }}"
+                        >
 
-                        <div class="media-options">
+                        {{-- =================================
+                             KATEGORI VIDEO
+                        ================================== --}}
 
-                            @foreach ($currentQuestion->options as $option)
+                        @if ($category->slug === 'video')
 
-                                <label class="media-option">
+                            @php
+                                $questionVideo = $currentQuestion->assets
+                                    ->firstWhere('asset_type', 'video');
+                            @endphp
 
-                                    <input
-                                        type="radio"
-                                        name="selected_option_id"
-                                        value="{{ $option->id }}"
-                                        required
+                            <div class="question-video">
+
+                                @if ($questionVideo)
+
+                                    <video
+                                        controls
+                                        playsinline
+                                        preload="metadata"
                                     >
+                                        <source
+                                            src="{{ asset($questionVideo->asset_url) }}"
+                                            type="{{ $questionVideo->mime_type ?? 'video/mp4' }}"
+                                        >
 
-                                    <div class="option-content">
+                                        Browser kamu tidak mendukung pemutar video.
+                                    </video>
 
-                                        <div class="option-heading">
-                                            <span>
-                                                Media {{ $option->option_key }}
-                                            </span>
+                                @else
 
-                                            <span class="option-check">
-                                                ✓ Dipilih
-                                            </span>
-                                        </div>
-
-                                        <div class="media-display">
-
-                                            @forelse ($option->assets as $asset)
-
-                                                @if ($asset->asset_type === 'image')
-
-                                                    <img
-                                                        src="{{ asset($asset->asset_url) }}"
-                                                        alt="{{ $asset->alt_text ?? 'Media pilihan' }}"
-                                                    >
-
-                                                @elseif ($asset->asset_type === 'video')
-
-                                                    <video controls playsinline preload="metadata">
-                                                        <source
-                                                            src="{{ asset($asset->asset_url) }}"
-                                                            type="{{ $asset->mime_type ?? 'video/mp4' }}"
-                                                        >
-                                                    </video>
-
-                                                @elseif ($asset->asset_type === 'audio')
-
-                                                    <audio controls preload="metadata">
-                                                        <source
-                                                            src="{{ asset($asset->asset_url) }}"
-                                                            type="{{ $asset->mime_type ?? 'audio/mpeg' }}"
-                                                        >
-                                                    </audio>
-
-                                                @endif
-
-                                            @empty
-
-                                                <div class="media-empty">
-                                                    Media belum ditambahkan.
-                                                </div>
-
-                                            @endforelse
-
-                                        </div>
-
-                                        @if ($option->option_text)
-                                            <p class="media-caption">
-                                                {{ $option->option_text }}
-                                            </p>
-                                        @endif
-
+                                    <div class="media-empty">
+                                        Video belum ditambahkan.
                                     </div>
 
-                                </label>
+                                @endif
 
-                            @endforeach
+                            </div>
 
-                        </div>
+                            @if ($questionVideo && $questionVideo->caption)
+                                <p class="video-caption">
+                                    {{ $questionVideo->caption }}
+                                </p>
+                            @endif
+
+                            <h3 class="video-answer-title">
+                                Menurut kamu, video tersebut termasuk apa?
+                            </h3>
+
+                            <div class="video-options">
+
+                                @foreach ($currentQuestion->options as $option)
+
+                                    <label class="media-option video-option">
+
+                                        <input
+                                            type="radio"
+                                            name="selected_option_id"
+                                            value="{{ $option->id }}"
+                                            required
+                                        >
+
+                                        <div class="option-content">
+
+                                            <div class="option-heading">
+
+                                                <span>
+                                                    {{ $option->option_text }}
+                                                </span>
+
+                                                <span class="option-check">
+                                                    ✓ Dipilih
+                                                </span>
+
+                                            </div>
+
+                                        </div>
+
+                                    </label>
+
+                                @endforeach
+
+                            </div>
+
+                        {{-- =================================
+                             KATEGORI GAMBAR
+                             TAMPILAN LAMA DIPERTAHANKAN
+                        ================================== --}}
+
+                        @else
+
+                            <div class="media-options">
+
+                                @foreach ($currentQuestion->options as $option)
+
+                                    <label class="media-option">
+
+                                        <input
+                                            type="radio"
+                                            name="selected_option_id"
+                                            value="{{ $option->id }}"
+                                            required
+                                        >
+
+                                        <div class="option-content">
+
+                                            <div class="option-heading">
+
+                                                <span>
+                                                    Media {{ $option->option_key }}
+                                                </span>
+
+                                                <span class="option-check">
+                                                    ✓ Dipilih
+                                                </span>
+
+                                            </div>
+
+                                            <div class="media-display">
+
+                                                @forelse ($option->assets as $asset)
+
+                                                    @if ($asset->asset_type === 'image')
+
+                                                        <img
+                                                            src="{{ asset($asset->asset_url) }}"
+                                                            alt="{{ $asset->alt_text ?? 'Media pilihan' }}"
+                                                        >
+
+                                                    @elseif ($asset->asset_type === 'video')
+
+                                                        <video controls playsinline preload="metadata">
+                                                            <source
+                                                                src="{{ asset($asset->asset_url) }}"
+                                                                type="{{ $asset->mime_type ?? 'video/mp4' }}"
+                                                            >
+                                                        </video>
+
+                                                    @elseif ($asset->asset_type === 'audio')
+
+                                                        <audio controls preload="metadata">
+                                                            <source
+                                                                src="{{ asset($asset->asset_url) }}"
+                                                                type="{{ $asset->mime_type ?? 'audio/mpeg' }}"
+                                                            >
+                                                        </audio>
+
+                                                    @endif
+
+                                                @empty
+
+                                                    <div class="media-empty">
+                                                        Media belum ditambahkan.
+                                                    </div>
+
+                                                @endforelse
+
+                                            </div>
+
+                                            @if ($option->option_text)
+                                                <p class="media-caption">
+                                                    {{ $option->option_text }}
+                                                </p>
+                                            @endif
+
+                                        </div>
+
+                                    </label>
+
+                                @endforeach
+
+                            </div>
+
+                        @endif
 
                         @error('selected_option_id')
                             <p style="color:#b45345;">
@@ -461,16 +674,24 @@
 
                 @else
 
+                    {{-- =================================
+                         FEEDBACK JAWABAN
+                    ================================== --}}
+
                     <div class="feedback-card">
 
                         @if ($currentAnswer->is_correct)
+
                             <h2 class="correct">
                                 🎉 Hebat! Jawabanmu Benar!
                             </h2>
+
                         @else
+
                             <h2 class="wrong">
                                 📚 Belum Tepat, Yuk Belajar Lagi!
                             </h2>
+
                         @endif
 
                         <p>
@@ -482,6 +703,7 @@
 
                         <p>
                             <strong>Yuk, Kenali Petunjuknya!</strong><br>
+
                             {{ $currentQuestion->explanation
                                 ?? 'Amati kembali media dan perhatikan detailnya sebelum menyimpulkan.' }}
                         </p>

@@ -60,7 +60,7 @@
                 <!-- Tombol Play -->
                 @if (Auth::user()->role === 'player')
                     <a href="{{ route('play.index') }}" class="cd-btn-register">
-                        Play
+                        Bermain
                     </a>
                 @else
                     <a href="{{ route('admin.dashboard') }}" class="cd-btn-register">
